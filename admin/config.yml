@@ -1,0 +1,69 @@
+# Painel de lojas do Mapa das Ofertas (Sveltia CMS).
+# Abra cuponeramos.com/admin, clique em "Sign in with Token" e cole um token
+# do GitHub com acesso só a este repositório (Contents: Read and write).
+# Cada "Salvar" vira um commit em dados/lojas.json e o GitHub Pages republica o site.
+backend:
+  name: github
+  repo: MarioDoncel/Cuponera
+  branch: main
+  commit_messages:
+    update: "Lojas: atualiza {{slug}}"
+
+media_folder: lojas
+public_folder: lojas
+
+locale: pt
+
+collections:
+  - name: dados
+    label: Lojas
+    files:
+      - name: lojas
+        label: Lojas participantes
+        file: dados/lojas.json
+        format: json
+        fields:
+          - name: lojas
+            label: Lojas
+            label_singular: Loja
+            widget: list
+            summary: "{{fields.name}} · {{fields.cat}} · {{fields.bairro}}"
+            fields:
+              - { name: id, label: Número, widget: number, value_type: int, hint: "Um número que nenhuma outra loja usa." }
+              - { name: name, label: Nome da loja }
+              - { name: cat, label: Ramo, hint: "Ex.: Farmácia, Pet shop, Padaria." }
+              - name: cls
+                label: Categoria do cupom
+                widget: select
+                options:
+                  - { label: "Junior 5%", value: junior }
+                  - { label: "Senior 10%", value: senior }
+                  - { label: "Uso especial (cupom vale como dinheiro)", value: especial }
+              - name: pais
+                label: País
+                widget: select
+                default: AR
+                options:
+                  - { label: "Argentina · Buenos Aires", value: AR }
+                  - { label: "Brasil · Araras", value: BR }
+              - { name: addr, label: Endereço, required: false }
+              - { name: bairro, label: Bairro }
+              - { name: q, label: Endereço para o Google Maps, required: false, hint: "Endereço completo com cidade e país. Usado no botão Como chegar." }
+              - { name: lat, label: Latitude, widget: number, value_type: float, required: false, hint: "No Google Maps, clique com o botão direito no ponto e clique nos números: o primeiro é a latitude." }
+              - { name: lon, label: Longitude, widget: number, value_type: float, required: false, hint: "O segundo número. Sem latitude e longitude a loja aparece na lista, fora do mapa." }
+              - name: where
+                label: Sem endereço no mapa
+                widget: select
+                required: false
+                options:
+                  - { label: "Atende sem loja física (fica fora do mapa)", value: sinmapa }
+              - { name: wa, label: WhatsApp, required: false }
+              - { name: tel, label: Telefone, required: false }
+              - { name: mail, label: E-mail, required: false }
+              - { name: ig, label: Instagram, required: false, hint: "Com @, ex.: @minhaloja" }
+              - { name: web, label: Site, required: false }
+              - { name: hor, label: Horário, required: false }
+              - { name: resp, label: Pessoa de contato, required: false }
+              - { name: obs, label: Observação, widget: text, required: false }
+              - { name: photo, label: Logo ou foto (quadrada, pequena), widget: image, required: false }
+              - { name: cartaz, label: Cartaz da loja, widget: image, required: false }

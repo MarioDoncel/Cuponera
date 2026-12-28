@@ -1,124 +1,1204 @@
-<!DOCTYPE html>
-<html lang="es-AR">
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Mapa das Ofertas</title>
+<meta name="claude:search" content="Site da Cuponeramos – Cuponera Mapa das Ofertas, um programa de cupons de desconto progressivo para lojas de bairro. A pessoa escolhe o país e a página inteira muda: Argentina, que já funciona, com 29 lojas na região de Buenos Aires e cupons em pesos de $ 500 a $ 100.000; ou Brasil, com o mapa de Araras, SP, lojas a partir de janeiro de 2027 e cupons em reais de R$ 2 a R$ 500. Calculadora de compra mínima, bônus e contato por WhatsApp. Visual de mapa de bairro em amarelo, grafite e creme, em português do Brasil.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&display=swap">
+<style>
+:root{
+  color-scheme: light;
+  --asf:#1C1C1A; --ave:#F5B700; --ver:#F7F4EC; --wht:#FFFFFF; --lad:#E4502B; --pla:#2F6B4F; --rio:#2C63A8;
+  --lin:#E5DFD0; --blk:#EFEAE0; --tx2:#4A4843; --tx3:#6A665C; --ph:#8F8A7E; --ave-soft:#FDF0C2; --asf-2:#3A3935;
+  --font:'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --gut: clamp(16px, 5vw, 72px);
+  --r-lg: 28px; --r-md: 22px; --r-sm: 14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ver);color:var(--asf);font-family:var(--font);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--lad);outline-offset:3px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:1440px;margin:0 auto;padding-inline:var(--gut)}
+section{scroll-margin-top:84px}
+h1,h2,h3{margin:0;text-wrap:balance}
+p{margin:0}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--tx3);text-transform:uppercase}
+.h2{font-weight:800;font-size:clamp(34px,4.2vw,56px);line-height:.98;letter-spacing:-.045em}
+.lead{font-size:clamp(16px,1.3vw,18px);line-height:1.55;color:var(--tx2);max-width:560px}
+.sec{padding-block:clamp(56px,8vw,96px)}
+.sec--white{background:var(--wht)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,44px)}
+.sec-head .t{display:flex;flex-direction:column;gap:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:none;font-weight:700;font-size:15px;white-space:nowrap}
+.btn--dark{background:var(--asf);color:var(--wht)}
+.btn--ave{background:var(--ave);color:var(--asf)}
+.btn--line{background:transparent;border:1.5px solid var(--asf);color:var(--asf);font-weight:600}
+.btn svg{flex-shrink:0}
+.ic{display:inline-block;flex-shrink:0}
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <link rel="shortcut icon" href="./assets/favicon.ico" type="image/x-icon">
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.css">
-    <title>Mapa de las Ofertas</title>
-</head>
+/* ---------- header ---------- */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:rgba(247,244,236,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.hdr.is-scrolled{border-bottom-color:var(--lin)}
+.hdr .wrap{display:flex;align-items:center;gap:32px;height:72px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:21px;letter-spacing:-.03em;white-space:nowrap}
+.nav{display:flex;gap:24px;font-size:15px;font-weight:500;color:var(--tx2)}
+.nav a:hover{color:var(--asf)}
+.hdr .wa{margin-left:auto}
+.menu-btn{display:none;margin-left:auto;width:46px;height:46px;border-radius:50%;border:none;background:var(--wht);align-items:center;justify-content:center}
+.mnav{position:fixed;inset:0;z-index:60;background:var(--asf);color:var(--wht);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 14px) var(--gut) calc(env(safe-area-inset-bottom,0px) + 28px);overflow-y:auto}
+.mnav-top{display:flex;align-items:center;justify-content:space-between;height:48px}
+.mnav-close{width:46px;height:46px;border-radius:50%;border:none;background:var(--ave);display:flex;align-items:center;justify-content:center}
+.mnav nav{display:flex;flex-direction:column;margin-top:28px}
+.mnav nav a{display:flex;align-items:center;justify-content:space-between;min-height:64px;border-bottom:1px solid var(--asf-2);font-size:28px;font-weight:800;letter-spacing:-.04em}
+.mnav .foot{margin-top:auto;display:flex;flex-direction:column;gap:14px;padding-top:28px}
+.mnav .foot p{text-align:center;color:#BDB8AB;font-size:15px}
+@media (max-width:1060px){.nav,.hdr .wa{display:none}.menu-btn{display:inline-flex}}
 
-<body>
-    <div class="linksResponsive">
-        <ul>
-            <li><a href="./index.html">Home</a></li>
-            <li><a href="./about.html">Quien Somos</a></li>
-            <li><a href="./stores.html">Establecimientos</a></li>
-            <li><a href="./contact.html">Contacto</a></li>
-            <li><a id="closeMenu">Cerrar</a></li>
+/* ---------- hero ---------- */
+.hero{padding-block:clamp(28px,5vw,64px) clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:48px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:24px;max-width:620px}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px;border-radius:999px;background:var(--wht);font-size:14px;font-weight:600}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--lad)}
+.h1{font-weight:800;font-size:clamp(42px,5.4vw,76px);line-height:.98;letter-spacing:-.045em}
+.hl{white-space:nowrap;background:linear-gradient(transparent 62%,var(--ave) 62%,var(--ave) 92%,transparent 92%)}
+.search{display:flex;align-items:center;gap:8px;min-height:62px;padding:6px 6px 6px 20px;background:var(--wht);border-radius:999px;box-shadow:0 10px 30px rgba(28,28,26,.08)}
+.search input{flex:1;min-width:0;height:48px;border:none;background:transparent;font-size:16px;outline:none}
+.search input::placeholder{color:var(--tx3)}
+.search:focus-within{box-shadow:0 0 0 3px var(--asf),0 10px 30px rgba(28,28,26,.08)}
+.pills{display:flex;gap:10px;flex-wrap:wrap}
+.hero-vis{position:relative;padding-bottom:70px}
+.map-card{position:relative;border-radius:var(--r-lg);background:var(--wht);overflow:hidden;box-shadow:0 30px 60px rgba(28,28,26,.10)}
+.hero-count{position:absolute;right:18px;top:18px;display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:20px;background:var(--wht);box-shadow:0 14px 34px rgba(28,28,26,.16);max-width:calc(100% - 36px)}
+.hero-count b{font-size:30px;line-height:1;letter-spacing:-.05em}
+.hero-count .k{display:flex;flex-direction:column;gap:2px;font-size:13px;color:var(--tx2)}
+.hero-count .k strong{color:var(--asf);font-size:15px}
+.hero-coupon{position:absolute;right:-8px;bottom:0;width:min(330px,46%);transform:rotate(-5deg);filter:drop-shadow(0 20px 26px rgba(28,28,26,.28))}
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:minmax(0,1fr)}
+  .hero-vis{padding-bottom:0}
+  .hero-coupon{display:none}
+  .hero-count{position:static;margin-top:12px;max-width:none;box-shadow:none}
+}
+
+/* ---------- map ---------- */
+.map{position:relative;width:100%;aspect-ratio:1000/696}
+.map > svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pin{position:absolute;width:30px;height:30px;padding:0;border:none;background:transparent;transform:translate(-50%,-94%);transform-origin:50% 94%;transition:transform .15s}
+.pin svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 4px rgba(28,28,26,.28))}
+.pin .b{stroke:var(--wht);stroke-width:3}
+.pin--junior .b{fill:var(--wht);stroke:var(--asf);stroke-width:3.2}
+.pin--senior .b{fill:var(--rio)}
+.pin--especial .b{fill:var(--asf)}
+.pin .n{fill:var(--wht)}
+.pin .pc{display:none}
+.pin.is-sel{transform:translate(-50%,-94%) scale(1.5);z-index:6}
+.pin.is-sel .b{fill:var(--lad);stroke:var(--wht);stroke-width:2.5}
+.pin.is-sel .n{fill:var(--wht)}
+.pin.is-sel .pc{display:inline}
+.pin:hover{z-index:5}
+.pin:hover:not(.is-sel){transform:translate(-50%,-94%) scale(1.18)}
+.map--mini .pin{width:22px;height:22px;pointer-events:none}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--tx2);padding:14px 18px;border-top:1px solid var(--blk)}
+.map-legend span{display:inline-flex;align-items:center;gap:7px}
+.lg{width:14px;height:14px;border-radius:50%;display:inline-block}
+.lg--junior{background:var(--wht);box-shadow:inset 0 0 0 2.5px var(--asf)}
+.lg--senior{background:var(--rio)}
+.lg--especial{background:var(--asf)}
+.lg--sel{background:var(--lad)}
+
+/* ---------- cómo funciona ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.step{background:var(--ver);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.step .top{display:flex;justify-content:space-between;align-items:center}
+.num{width:44px;height:44px;border-radius:50%;background:var(--ave);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px}
+.step b{font-size:21px;letter-spacing:-.02em}
+.step span{color:var(--tx2)}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:40px;align-items:end;margin-top:40px}
+.bars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;align-items:end}
+.bar{border-radius:12px;display:flex;align-items:flex-end;justify-content:center;padding:0 4px 12px;font-weight:800;font-size:17px;letter-spacing:-.03em;white-space:nowrap}
+.bar small{font-size:12px;font-weight:600;letter-spacing:0}
+.example{display:flex;flex-direction:column;gap:10px;padding:20px 22px;border-radius:20px;border:1.5px solid var(--lin)}
+.example .row{display:flex;justify-content:space-between;align-items:flex-end}
+.example .row span{display:flex;flex-direction:column}
+.example b{font-size:30px;letter-spacing:-.03em;line-height:1.1}
+.example small{font-size:12px;color:var(--tx3)}
+@media (max-width:900px){
+  .steps{grid-template-columns:minmax(0,1fr)}
+  .prog{grid-template-columns:minmax(0,1fr);gap:20px;margin-top:28px}
+  .bars{grid-template-columns:minmax(0,1fr);gap:8px}
+  .bar{height:48px!important;font-size:18px}
+  .bars{grid-template-columns:repeat(4,minmax(0,1fr))}.bar{height:52px!important;align-items:center;padding:0 4px}
+}
+
+/* ---------- cupones ---------- */
+.cup-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:48px;align-items:start}
+.cup-left{display:flex;flex-direction:column;gap:28px}
+.cupon-svg{display:block;width:100%;height:auto;filter:drop-shadow(0 22px 30px rgba(28,28,26,.20))}
+.cupon-img{border-radius:6px;background:#00913E}
+.cupon-svg text{font-family:var(--font)}
+.legend3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.lg3{display:flex;gap:12px;align-items:flex-start}
+.lg3 .n{width:30px;height:30px;flex-shrink:0;border-radius:50%;box-shadow:inset 0 0 0 2px var(--asf);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}
+.lg3 b{display:block;font-size:17px;letter-spacing:-.02em}
+.lg3 span{font-size:15px;color:var(--tx2);line-height:1.45}
+.especial{display:flex;gap:16px;align-items:center;padding:18px 22px;border-radius:20px;background:var(--wht)}
+.especial .dot{width:58px;height:58px;flex-shrink:0;border-radius:50%;background:var(--asf);color:var(--ave);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;letter-spacing:-.03em}
+.especial p{font-size:15px;color:var(--tx2)}
+.especial p b{color:var(--asf)}
+.calc{background:var(--wht);border-radius:var(--r-lg);padding:28px;display:flex;flex-direction:column;gap:20px;box-shadow:0 20px 50px rgba(28,28,26,.06)}
+.calc h3{font-weight:800;font-size:28px;letter-spacing:-.035em}
+.calc .sub{font-size:15px;color:var(--tx2)}
+.vals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.vals button{min-height:48px;padding:0 4px;border:none;border-radius:12px;font-weight:800;font-size:15px;letter-spacing:-.02em}
+.vals button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--wht),0 0 0 5px var(--asf)}
+.tbl{border-radius:20px;border:1.5px solid var(--lin);overflow:hidden}
+.tbl .r{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) 70px;align-items:center;padding:13px 20px;border-top:1px solid var(--blk);font-size:17px;font-variant-numeric:tabular-nums}
+.tbl .r:first-child{border-top:none;background:var(--ver);font-size:13px;font-weight:600;color:var(--tx3);padding-block:12px}
+.tbl .r > :last-child{text-align:right}
+.ejemplo{padding:16px 18px;border-radius:16px;background:var(--ave-soft);font-size:15px;line-height:1.5}
+@media (max-width:980px){.cup-grid{grid-template-columns:minmax(0,1fr);gap:28px}}
+@media (max-width:640px){
+  .legend3{grid-template-columns:1fr;gap:14px}
+  .calc{padding:20px}
+  .vals button{font-size:13px}
+  .tbl .r{padding:12px 16px;font-size:16px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 58px}
+}
+
+/* ---------- uso progresivo ---------- */
+.toggle{display:inline-flex;padding:5px;border-radius:999px;background:var(--ver)}
+.toggle button{min-height:48px;padding:0 22px;border:none;border-radius:999px;background:transparent;font-weight:700;font-size:15px}
+.toggle button[aria-pressed="true"]{background:var(--asf);color:var(--wht)}
+.route{position:relative;display:grid;grid-template-columns:170px repeat(5,minmax(0,1fr));gap:16px;padding:36px 36px 34px;border-radius:var(--r-lg);background:var(--ver)}
+.route .ave{position:absolute;left:36px;right:36px;top:134px;height:24px;border-radius:12px;background:var(--ave)}
+.route .ave-l{position:absolute;left:76px;top:140px;font-size:11px;line-height:1;font-weight:800;letter-spacing:.12em}
+.stop{position:relative;display:flex;flex-direction:column;gap:18px}
+.stop .cp{height:64px;padding:0 16px;display:flex;flex-direction:column;justify-content:center;gap:2px;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}
+.stop .cp small{font-size:12px;font-weight:600}
+.stop .cp b{font-size:22px;letter-spacing:-.03em}
+.stop .pz{position:relative;height:56px}
+.stop .pz svg{position:absolute;left:50%}
+.stop .res{display:flex;flex-direction:column;gap:2px}
+.stop .res .c{font-size:13px;font-weight:700;letter-spacing:.08em}
+.stop .res b{font-size:40px;line-height:1;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.stop .res span{font-size:14px;color:var(--tx2)}
+.stop--start .cp{clip-path:none;padding:0}
+.stop--start .cp small{font-size:13px;color:var(--tx3)}
+.stop--start .cp b{font-size:34px;color:var(--ph);letter-spacing:-.04em}
+.dot0{position:absolute;left:2px;top:17px;width:22px;height:22px;border-radius:50%;background:var(--asf);box-shadow:0 0 0 5px var(--wht)}
+.mults{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,2fr);gap:20px;margin-top:20px}
+.mult{display:flex;flex-direction:column;gap:6px;padding:24px 26px;border-radius:24px;border:1.5px solid var(--lin)}
+.mult b{font-size:44px;line-height:1;letter-spacing:-.05em}
+.mult span{font-size:15px;color:var(--tx2)}
+.bono{display:flex;flex-direction:column;gap:12px;padding:24px 28px;border-radius:24px;background:var(--asf);color:var(--wht)}
+.bono .top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.bono .eq{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:18px;font-weight:700;color:#D6D2C6}
+.bono .eq b{font-size:40px;line-height:1;letter-spacing:-.05em;color:var(--ave);margin-left:4px}
+.bono p{font-size:15px;color:#D6D2C6}
+@media (max-width:980px){
+  .route{grid-template-columns:minmax(0,1fr);gap:14px;padding:22px 18px 22px 16px}
+  .route .ave{left:30px;right:auto;top:34px;bottom:34px;width:20px;height:auto}
+  .route .ave-l{display:none}
+  .stop{display:grid;grid-template-columns:48px 110px minmax(0,1fr);gap:12px;align-items:center;min-height:64px}
+  .stop .cp{height:58px;padding:0 12px;order:2}
+  .stop .cp b{font-size:19px}
+  .stop .pz{order:1;height:56px}
+  .stop .res{order:3}
+  .stop .res b{font-size:28px}
+  .stop .res span{font-size:13px}
+  .stop--start{grid-template-columns:48px minmax(0,1fr)}
+  .stop--start .cp{height:auto;flex-direction:row;align-items:baseline;gap:10px}
+  .stop--start .cp b{font-size:26px;order:-1}
+  .stop--start .res{display:none}
+  .dot0{left:13px;top:17px}
+  .mults{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bono{grid-column:1/-1}
+}
+
+/* ---------- directorio ---------- */
+.dir-ctrl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.dir-ctrl .search{flex:1 1 320px;min-height:54px;padding:4px 18px;box-shadow:none}
+.cls-f{display:flex;gap:8px;flex-wrap:wrap}
+.cls-f button{min-height:44px;padding:0 16px;border:none;border-radius:999px;background:var(--wht);font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.cls-f button[aria-pressed="true"]{background:var(--asf);color:var(--wht)}
+.sel-wrap{position:relative}
+.sel-wrap select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 42px 0 16px;border:none;border-radius:999px;background:var(--wht);font-weight:700;font-size:14px;max-width:100%}
+.sel-wrap svg{position:absolute;right:14px;top:50%;margin-top:-8px;pointer-events:none}
+.dir{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:start}
+.dir-map{position:sticky;top:92px;display:flex;flex-direction:column;gap:14px}
+.dir-map .map-card{box-shadow:none}
+.notes{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--tx3)}
+.sticker-note{display:flex;align-items:center;gap:14px;padding:12px 16px 12px 12px;border-radius:20px;background:var(--wht)}
+.sticker-note p{font-size:15px;line-height:1.45}
+.sticker-note p span{color:var(--tx2)}
+.count{font-size:14px;color:var(--tx3);margin:0 0 12px}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--wht);border-radius:22px;transition:box-shadow .15s}
+.card.is-sel{box-shadow:0 0 0 3px var(--ave)}
+.card-h{width:100%;display:flex;gap:16px;align-items:center;padding:12px;border:none;background:transparent;text-align:left;border-radius:22px}
+.mono{position:relative;width:76px;height:76px;flex-shrink:0;border-radius:16px;background:var(--blk);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;letter-spacing:-.04em;color:var(--asf)}
+.mono img{width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:0 0 0 1.5px var(--lin)}
+.cartaz{display:block;width:100%;max-width:440px;height:auto;align-self:center;border-radius:14px;box-shadow:0 0 0 1.5px var(--lin)}
+.mins.mins--ar span b{font-size:14px;white-space:nowrap}
+@media (max-width:1199px){.mins.mins--ar{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card-t{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.card-t b{font-size:18px;line-height:1.2;letter-spacing:-.02em}
+.card-t .m{font-size:13px;line-height:1.35;color:var(--tx3)}
+.badge{align-self:flex-start;margin-top:5px;min-height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;font-size:12px;font-weight:800;white-space:nowrap}
+.badge--junior{background:var(--wht);box-shadow:inset 0 0 0 1.5px var(--asf)}
+.badge--senior{background:var(--rio);color:var(--wht)}
+.badge--especial{background:var(--asf);color:var(--ave)}
+.chev{flex-shrink:0;transition:transform .2s}
+.card-h[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.card-b{padding:4px 16px 18px;display:flex;flex-direction:column;gap:16px}
+.card-b h4{margin:0;font-size:13px;font-weight:700;letter-spacing:.1em;color:var(--tx3)}
+.mins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.mins span{display:flex;flex-direction:column;gap:2px;padding:8px 8px 9px;border-radius:10px;font-size:11px;font-weight:600;line-height:1.2;font-variant-numeric:tabular-nums}
+.mins span b{font-size:15px;letter-spacing:-.02em}
+.mins span em{font-style:normal;font-size:12px;font-weight:800;opacity:.9}
+.prog-note{padding:12px 14px;border-radius:14px;background:var(--ave-soft);font-size:14px;line-height:1.5}
+.info{display:flex;flex-direction:column;gap:8px;font-size:15px}
+.info .l{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.info .l > svg{flex-shrink:0}
+.info .l > span{min-width:0;flex:0 1 auto;max-width:calc(100% - 30px);overflow-wrap:anywhere}
+.copy{min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--lin);background:var(--wht);font-size:13px;font-weight:700}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{min-height:44px;font-size:14px}
+.empty{padding:28px;border-radius:22px;background:var(--wht);display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.rubro-cta{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:12px;padding:16px 20px;border-radius:20px;border:1.5px dashed #BDB8AB;font-size:15px;line-height:1.4}
+.rubro-cta span span{color:var(--tx2)}
+@media (max-width:980px){
+  .dir{grid-template-columns:minmax(0,1fr)}
+  .dir-map{position:static}
+}
+@media (max-width:600px){.pin{width:24px;height:24px}.map--mini .pin{width:17px;height:17px}}
+@media (max-width:520px){
+  .mins{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mono{width:64px;height:64px;font-size:19px}
+  .map-legend{font-size:12px;gap:6px 12px}
+}
+
+/* ---------- quiénes somos ---------- */
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.qs-c{border-radius:var(--r-lg);padding:36px 38px;display:flex;flex-direction:column;gap:16px}
+.qs-c h3{font-weight:800;font-size:clamp(27px,2.4vw,34px);line-height:1.03;letter-spacing:-.04em}
+.qs-c--cons{background:var(--ver);display:grid;grid-template-columns:minmax(0,1fr);gap:22px;align-content:start}
+.qs-c--cons .receipt{max-width:300px}
+.qs-c--cons .txt{display:flex;flex-direction:column;gap:14px}
+.qs-c--cons p{color:var(--tx2)}
+.receipt{background:var(--wht);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:10px;font-size:14px;box-shadow:0 16px 30px rgba(28,28,26,.08);font-variant-numeric:tabular-nums}
+.receipt .r{display:flex;justify-content:space-between;align-items:center}
+.receipt .tag{padding:2px 8px;background:var(--ave);clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px)}
+.receipt .tot{border-top:1.5px dashed #BDB8AB;padding-top:10px;display:flex;flex-direction:column;gap:2px}
+.receipt .tot b{font-size:30px;line-height:1;letter-spacing:-.045em}
+.qs-c--emp{background:var(--asf);color:var(--wht)}
+.checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;color:#E9E5DA}
+.checks li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.checks i{width:28px;height:28px;flex-shrink:0;border-radius:50%;background:var(--ave);display:flex;align-items:center;justify-content:center}
+.cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.5fr);gap:16px;margin-top:16px}
+.cat{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:22px;background:var(--wht);box-shadow:inset 0 0 0 1.5px var(--lin)}
+.cat .c{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;letter-spacing:-.03em}
+.cat b{font-size:17px;letter-spacing:.04em}
+.cat span{font-size:14px;color:var(--tx2);line-height:1.45}
+.excl{display:flex;flex-direction:column;gap:10px;padding:24px 26px;border-radius:22px;background:var(--ver)}
+.excl b{font-size:26px;line-height:1.05;letter-spacing:-.035em}
+.excl span{font-size:15px;color:var(--tx2)}
+@media (max-width:1100px){.cats{grid-template-columns:repeat(2,minmax(0,1fr))}.excl{grid-column:1/-1}}
+@media (max-width:900px){.qs{grid-template-columns:minmax(0,1fr)}.qs-c--cons{grid-template-columns:minmax(0,1fr)}.qs-c{padding:26px 22px}}
+
+/* ---------- conseguir ---------- */
+.gt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.gt-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+.gt-c{display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:24px;background:var(--wht)}
+.gt-c b{font-size:20px;letter-spacing:-.02em;line-height:1.2}
+.gt-c > span{font-size:15px;color:var(--tx2)}
+.gt-c--ave{background:var(--ave)}
+.gt-c--ave .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.gt-c--ave .only{min-height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;background:var(--asf);color:var(--ave);font-size:11px;font-weight:800;letter-spacing:.06em;white-space:nowrap}
+.gt-c ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:15px;line-height:1.4}
+.gt-c ol li{display:flex;gap:10px}
+.gt-c ol b{width:20px;flex-shrink:0;font-size:15px}
+.link-a{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-weight:700;min-height:44px}
+.collage{position:relative;aspect-ratio:600/440}
+.collage .cupon-svg{position:absolute;filter:drop-shadow(0 12px 18px rgba(28,28,26,.2))}
+.coll-tag{position:absolute;right:0;bottom:0;display:flex;flex-direction:column;align-items:flex-end;gap:2px;padding:14px 18px;border-radius:18px;background:var(--wht);box-shadow:0 14px 30px rgba(28,28,26,.12)}
+.coll-tag b{font-size:30px;line-height:1;letter-spacing:-.045em}
+@media (max-width:980px){.gt{grid-template-columns:minmax(0,1fr);gap:28px}.collage{order:-1}}
+@media (max-width:640px){.gt-cards{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- contacto ---------- */
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}
+.ct-rows{display:flex;flex-direction:column;gap:12px;margin-top:28px}
+.ct-row{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:20px;background:var(--ver)}
+.ct-row .i{width:52px;height:52px;flex-shrink:0;border-radius:16px;background:var(--wht);display:flex;align-items:center;justify-content:center}
+.ct-row .i--ave{background:var(--ave)}
+.ct-row .t{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.ct-row .t small{font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--tx3)}
+.ct-row .t b{font-size:21px;letter-spacing:-.03em;overflow-wrap:anywhere}
+.ct-row .t b.big{font-size:26px}
+.ct-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.form{display:flex;flex-direction:column;gap:16px;padding:32px;border-radius:var(--r-lg);background:var(--ver)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:13px;font-weight:700}
+.field input,.field select,.field textarea{min-height:52px;padding:0 16px;border:1.5px solid var(--lin);border-radius:14px;background:var(--wht);font-size:16px}
+.field textarea{padding:14px 16px;min-height:130px;resize:vertical;line-height:1.5}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--asf)}
+.form .hint{font-size:13px;color:var(--tx3)}
+.form .err{font-size:14px;color:#B03A1C;font-weight:600}
+@media (max-width:980px){.ct{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media (max-width:640px){.ct-2{grid-template-columns:minmax(0,1fr)}.form{padding:22px}}
+
+/* ---------- footer ---------- */
+.ftr{background:var(--asf);color:var(--wht);padding-block:64px 36px}
+.ftr .g{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:40px}
+.ftr .col{display:flex;flex-direction:column;gap:10px;font-size:15px;color:#D6D2C6}
+.ftr .col h4{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--ave)}
+.ftr .col a{min-height:28px;display:inline-flex;align-items:center}
+.ftr .col a:hover{color:var(--wht)}
+.pill-cn{align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.06em;padding:3px 8px;border-radius:999px;background:var(--ave);color:var(--asf)}
+.ftr .legal{display:flex;justify-content:space-between;gap:12px 24px;flex-wrap:wrap;margin-top:44px;padding-top:24px;border-top:1px solid var(--asf-2);font-size:13px;color:#A7A294}
+@media (max-width:820px){.ftr .g{grid-template-columns:1fr 1fr}.ftr .g > :first-child{grid-column:1/-1}}
+
+
+/* ---------- folha / bônus ---------- */
+.brand-t{display:flex;flex-direction:column;gap:5px;line-height:1}
+.brand-t b{font-size:20px;font-weight:900;letter-spacing:.06em}
+.brand-t small{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--tx2)}
+.mnav .brand-t small{color:var(--ave)}
+.nav a{white-space:nowrap}
+@media (max-width:1240px){.nav{gap:16px;font-size:14px}.hdr .wrap{gap:24px}}
+@media (max-width:520px){.ftr .g{grid-template-columns:1fr}}
+.starts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+.starts > span{font-size:14px;font-weight:700;color:var(--tx2);margin-right:4px}
+.starts button{min-height:44px;padding:0 16px;border:none;border-radius:12px;font-weight:800;font-size:15px}
+.starts button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--wht),0 0 0 5px var(--asf)}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.how div{display:flex;flex-direction:column;gap:6px;padding:22px 24px;border-radius:22px;background:var(--ver)}
+.how b{font-size:18px;letter-spacing:-.02em}
+.how span{font-size:15px;color:var(--tx2)}
+.anual{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.an{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:24px;background:var(--wht)}
+.an .t{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.an .t small{font-size:13px;font-weight:700;color:var(--tx3)}
+.an ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.an li{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--tx2);font-variant-numeric:tabular-nums}
+.an li i{font-style:normal;min-width:64px;text-align:center;padding:4px 8px;border-radius:8px;font-size:13px;font-weight:800}
+.an li b{color:var(--asf)}
+.an .tot{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;border-top:1.5px dashed #BDB8AB}
+.an .tot b{font-size:34px;line-height:1;letter-spacing:-.045em}
+.an .cons{font-size:14px;line-height:1.4;color:var(--tx2);padding:10px 12px;border-radius:12px;background:var(--ave-soft)}.an .cons b{color:var(--asf)}
+.an--hl{background:var(--asf);color:var(--wht)}.an--hl .cons{background:rgba(255,255,255,.08);color:#D6D2C6}.an--hl .cons b{color:var(--ave)}.an--hl li{color:#D6D2C6}.an--hl li b{color:var(--wht)}.an--hl .tot b{color:var(--ave)}.an--hl .t small{color:#BDB8AB}
+.an-note{margin-top:20px;padding:18px 22px;border-radius:20px;background:var(--ave-soft);font-size:16px;line-height:1.5;max-width:900px}
+@media (max-width:900px){.how,.anual{grid-template-columns:minmax(0,1fr)}}
+.collage8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.collage8 > div:nth-child(odd){transform:rotate(-1.5deg)}.collage8 > div:nth-child(even){transform:rotate(1.5deg)}
+.collage8 .cupon-svg{filter:drop-shadow(0 8px 12px rgba(28,28,26,.18))}
+
+/* ---------- etapas: Argentina e Brasil ---------- */
+.etapas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.et{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:22px}
+.et{border:none;text-align:left;background:transparent;box-shadow:inset 0 0 0 1.5px var(--asf)}
+.et[aria-pressed="true"]{background:var(--ave);box-shadow:none}
+.et small{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700}
+.et i,.fase-s i{width:9px;height:9px;border-radius:50%;background:var(--pla)}
+.et b{font-size:26px;line-height:1.1;letter-spacing:-.04em}
+.et > span{font-size:14px;line-height:1.4}
+.fase{background:var(--ave);padding-block:clamp(28px,4vw,44px)}
+.fase .wrap{display:flex;align-items:center;gap:clamp(16px,2.4vw,32px)}
+.fase .btn{margin-left:auto}
+.fase-t{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.fase-t h2{font-weight:800;font-size:clamp(38px,5vw,68px);line-height:.95;letter-spacing:-.045em}
+.fase-t p{font-size:clamp(16px,1.3vw,18px);line-height:1.5;max-width:640px}
+.fase-s{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 14px;border-radius:999px;background:var(--wht);color:var(--asf);font-size:14px;font-weight:700}
+.sec--lojas .card,.sec--lojas .dir-ctrl .search,.sec--lojas .cls-f button:not([aria-pressed="true"]),.sec--lojas .sel-wrap select,.sec--lojas .map-card,.sec--lojas .sticker-note{background-color:var(--ver)}
+.cup-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:center}
+.cup-top .legend3{grid-template-columns:minmax(0,1fr);gap:18px}
+#bigCoupon{max-width:460px}
+.cup-tile{aspect-ratio:640/474;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;border-radius:6px;background:#00913E;color:var(--wht);text-align:center;font-size:14px;font-weight:600;filter:drop-shadow(0 22px 30px rgba(28,28,26,.20))}
+.cup-tile b{font-size:clamp(22px,2.4vw,32px);line-height:1;font-weight:900;color:#0C0C0B}
+.cup-tile strong{font-size:clamp(40px,4.6vw,60px);line-height:1;letter-spacing:-.045em}
+html:not([data-pais="BR"]) .so-br,html[data-pais="BR"] .so-ar{display:none!important}
+.pais{display:inline-flex;flex-shrink:0;padding:4px;border-radius:999px;background:var(--wht);box-shadow:inset 0 0 0 1.5px var(--lin);margin-left:auto}
+.pais button{min-height:40px;padding:0 18px;border:none;border-radius:999px;background:transparent;font-size:15px;font-weight:700}
+.pais button[aria-pressed="true"]{background:var(--ave)}
+.hdr .pais + .wa{margin-left:0}
+.esc{display:flex;flex-direction:column;gap:10px}
+.esc-t{font-size:14px;font-weight:700}
+.fase--br{background:var(--asf);color:var(--wht)}
+.fase--br .fase-t p{color:#D6D2C6}
+.map > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rot{position:absolute;inset:0;width:100%;height:100%;font-family:Archivo,sans-serif}
+.rot text{font-size:12px;font-weight:800;letter-spacing:.12em;fill:var(--tx2);stroke:#EFEAE0;stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+.rot text.g{fill:var(--asf)}.rot text.c{font-size:17px}
+.rot .esca text{stroke:none;fill:var(--asf);letter-spacing:0;font-weight:700}
+.map-tit{position:absolute;left:18px;top:18px;display:flex;flex-direction:column;gap:2px;padding:12px 18px;border-radius:18px;background:var(--wht);font-size:14px;color:var(--tx2);box-shadow:0 10px 24px rgba(28,28,26,.12)}
+.map-tit b{font-size:26px;line-height:1;letter-spacing:-.04em;color:var(--asf)}
+.osm{margin-top:10px;font-size:13px;color:var(--tx3)}
+.osm a{text-decoration:underline}
+.br-l{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.br-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:clamp(22px,2.6vw,34px);border-radius:var(--r-lg);background:var(--ave);color:var(--asf);font-size:16px;line-height:1.5}
+.br-cta b{font-size:clamp(26px,2.4vw,34px);line-height:1.04;letter-spacing:-.04em}
+.br-cta .btn{margin-top:8px}
+.folha{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:28px 40px;align-items:center;margin-top:28px;padding:clamp(22px,2.6vw,34px);border-radius:var(--r-lg);background:var(--wht)}
+.folha-t{display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.folha-t h3{font-weight:800;font-size:clamp(26px,2.4vw,34px);line-height:1.04;letter-spacing:-.04em}
+.folha-t p{font-size:16px;color:var(--tx2)}
+.folha .collage8{grid-template-columns:repeat(4,minmax(0,1fr))}
+#quienes-somos .qs-c--cons,#quienes-somos .excl{background:var(--wht)}
+@media (max-width:1200px){.nav,.hdr .wa{display:none}.menu-btn{display:inline-flex;margin-left:0}}
+@media (max-width:640px){
+  .hdr .wrap{flex-wrap:wrap;gap:0 12px;height:auto;padding-block:10px}
+  .hdr .brand{margin-right:auto}
+  .hdr .pais{order:3;flex:1 0 100%;margin:10px 0 0}
+  .pais button{flex:1}
+  section{scroll-margin-top:138px}
+  .folha,.br-l{grid-template-columns:minmax(0,1fr)}.folha .collage8{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rot text:not(.g),.rot text.d{display:none}.rot text.g{font-size:24px;stroke-width:6px}.rot text.a{translate:-8px 0}.rot .esca{display:none}
+  .map-tit{left:10px;top:10px;padding:8px 12px;border-radius:12px;font-size:12px}.map-tit b{font-size:19px}
+}
+@media (max-width:900px){.br-l{grid-template-columns:minmax(0,1fr)}.fase .wrap{flex-wrap:wrap}.fase .btn{margin-left:0}}
+@media (max-width:640px){.cup-top{grid-template-columns:minmax(0,1fr)}.fase .wrap{flex-direction:column;align-items:flex-start}.et{padding:16px}.et b{font-size:22px}.et > span{font-size:13px}}
+
+/* ---------- toast ---------- */
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);transform:translateX(-50%);z-index:80;background:var(--asf);color:var(--wht);padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+
+<!-- ================= HEADER ================= -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="#inicio" class="brand" aria-label="Cuponeramos – Cuponera Mapa das Ofertas, início"><span data-l2="38"></span><span class="brand-t"><b>CUPONERAMOS</b><small>CUPONERA – MAPA DAS OFERTAS</small></span></a>
+    <nav class="nav" aria-label="Principal">
+      <a href="#como-funciona">Como funciona</a>
+      <a href="#cupones">Os cupons</a>
+      <a href="#uso-progresivo">Bônus</a>
+      <a href="#donde">Lojas</a>
+      <a href="#quienes-somos">Quem somos</a>
+    </nav>
+    <div class="pais" role="group" aria-label="Escolha o país"><button type="button" data-ir="AR" aria-pressed="true">Argentina</button><button type="button" data-ir="BR" aria-pressed="false">Brasil</button></div>
+    <a class="btn btn--dark wa" href="#contacto"><span data-ic="whatsapp" data-c="#F5B700" data-s="18"></span>Contato</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="mnav"><span data-ic="menu" data-s="20" data-w="2"></span></button>
+  </div>
+</header>
+
+<div class="mnav" id="mnav" hidden>
+  <div class="mnav-top">
+    <a href="#inicio" class="brand" aria-label="Cuponeramos – Cuponera Mapa das Ofertas, início" data-close><span data-l2="32"></span><span class="brand-t"><b>CUPONERAMOS</b><small>CUPONERA – MAPA DAS OFERTAS</small></span></a>
+    <button class="mnav-close" id="menuClose" type="button" aria-label="Fechar menu"><span data-ic="cerrar" data-s="18" data-w="2.2"></span></button>
+  </div>
+  <nav aria-label="Menu">
+    <a href="#como-funciona" data-close>Como funciona<span data-ic="flecha" data-c="#F5B700" data-s="24" data-w="2"></span></a>
+    <a href="#cupones" data-close>Os cupons<span data-ic="flecha" data-c="#F5B700" data-s="24" data-w="2"></span></a>
+    <a href="#uso-progresivo" data-close>Bônus<span data-ic="flecha" data-c="#F5B700" data-s="24" data-w="2"></span></a>
+    <a href="#donde" data-close>Lojas<span data-ic="flecha" data-c="#F5B700" data-s="24" data-w="2"></span></a>
+    <a href="#quienes-somos" data-close>Quem somos<span data-ic="flecha" data-c="#F5B700" data-s="24" data-w="2"></span></a>
+    <a href="#contacto" data-close>Contato<span data-ic="flecha" data-c="#F5B700" data-s="24" data-w="2"></span></a>
+  </nav>
+  <div class="foot">
+    <p>Fidelidade premiada – Compre mais. Pague menos!</p>
+    <a class="btn btn--ave so-ar" href="https://wa.me/5491133146851" target="_blank" rel="noopener"><span data-ic="whatsapp" data-s="20" data-w="2"></span>Argentina · +54 9 11 3314-6851</a>
+    <a class="btn btn--ave so-br" href="https://wa.me/5519996631403" target="_blank" rel="noopener"><span data-ic="whatsapp" data-s="20" data-w="2"></span>Brasil · +55 19 99663-1403</a>
+  </div>
+</div>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="hero-copy">
+      <span class="chip"><i></i>Fidelidade premiada</span>
+      <h1 class="h1">Compre mais. <span class="hl">Pague menos!</span></h1>
+      <p class="lead">Sistema de fidelização com cupons de desconto progressivo. <b style="color:var(--asf)">Quem consegue melhorar o desconto é você:</b> só por voltar na mesma loja e usar os cupons em ordem crescente, do menor para o maior valor.</p>
+      <form class="search so-ar" id="heroSearch" role="search">
+        <label for="q0" class="sr">Buscar loja ou ramo</label>
+        <span data-ic="buscar" data-s="20" data-w="2"></span>
+        <input id="q0" type="search" placeholder="Busque uma loja ou ramo" autocomplete="off">
+        <button class="btn btn--dark" type="submit">Onde usar</button>
+      </form>
+      <div class="pills so-br"><a class="btn btn--dark" href="https://wa.me/5519996631403?text=Ol%C3%A1%2C%20quero%20pedir%20a%20folha%20de%20cupons%20em%20casa." target="_blank" rel="noopener"><span data-ic="whatsapp" data-c="#F5B700" data-s="18" data-w="2"></span>Pedir a folha</a><a class="btn btn--line" href="#donde">Ver o mapa de Araras</a></div>
+      <div class="esc">
+        <span class="esc-t" id="escT">Escolha o país</span>
+        <div class="etapas" role="group" aria-labelledby="escT">
+          <button type="button" class="et" data-ir="AR" aria-pressed="true"><small><i></i>Já funciona</small><b>Argentina</b><span><span id="arN"></span> · cupons em pesos</span></button>
+          <button type="button" class="et" data-ir="BR" aria-pressed="false"><small>Janeiro de 2027</small><b>Brasil</b><span>Araras, SP · cupons em reais</span></button>
+        </div>
+      </div>
+    </div>
+    <div class="hero-vis">
+      <a href="#donde" class="map-card so-ar" aria-label="Ver o mapa das lojas participantes">
+        <div class="map map--mini" id="heroMap"></div>
+      </a>
+      <a href="#donde" class="map-card so-br" aria-label="Ver o mapa de Araras, São Paulo">
+        <div class="map"><img src="mapas/araras.svg" width="2000" height="1392" alt=""></div>
+      </a>
+      <div class="hero-count so-br"><b>2027</b><span class="k"><strong>Araras, SP</strong><span>Lojas a partir de janeiro</span></span></div>
+      <div class="hero-count so-ar"><b id="heroN">31</b><span class="k"><strong>lojas na Argentina</strong><span id="heroSplit"></span></span></div>
+      <div class="hero-coupon" id="heroCoupon"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAÍS ESCOLHIDO ================= -->
+<section class="fase so-ar" id="argentina">
+  <div class="wrap">
+    <div class="fase-t"><span class="fase-s"><i></i>Já funciona</span><h2>Argentina</h2><p>Lojas participantes na região de Buenos Aires, com cupons em pesos de $&nbsp;500 a $&nbsp;100.000.</p></div>
+    <a class="btn btn--dark" href="#donde">Ver as lojas<span data-ic="flecha" data-c="#FFFFFF" data-s="18" data-w="2"></span></a>
+  </div>
+</section>
+
+<section class="fase fase--br so-br" id="brasil">
+  <div class="wrap">
+    <div class="fase-t"><span class="fase-s">A partir de janeiro de 2027</span><h2>Brasil</h2><p>Em janeiro de 2027 começamos a incluir lojas, com cupons em reais de R$&nbsp;2 a R$&nbsp;500.</p></div>
+    <a class="btn btn--ave" href="https://wa.me/5519996631403?text=Ol%C3%A1%2C%20quero%20incluir%20minha%20loja%20na%20Cuponera%20Mapa%20das%20Ofertas." target="_blank" rel="noopener">Quero incluir minha loja<span data-ic="flecha" data-s="18" data-w="2"></span></a>
+  </div>
+</section>
+
+<!-- ================= CÓMO FUNCIONA ================= -->
+<section class="sec sec--white" id="como-funciona">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="t"><span class="eyebrow"><span class="so-ar">Argentina</span><span class="so-br">Brasil</span></span><h2 class="h2">Como funciona</h2></div>
+      <p class="lead">Uma folha com 8 cupons <span class="so-ar">em pesos, de $&nbsp;500 a $&nbsp;100.000</span><span class="so-br">em reais, de R$&nbsp;2 a R$&nbsp;500</span>. Sua fidelidade vale dinheiro nas lojas do seu bairro.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="top"><span class="num">1</span><span data-ic="cupon" data-s="30"></span></div><b>Pegue a sua folha</b><span><span class="so-ar">8 cupons de $&nbsp;500 a $&nbsp;100.000. Você pega a sua só nas lojas participantes.</span><span class="so-br">8 cupons de R$&nbsp;2 a R$&nbsp;500, na loja participante ou em casa por R$&nbsp;5 com entrega.</span></span></div>
+      <div class="step"><div class="top"><span class="num">2</span><span data-ic="efectivo" data-s="30"></span></div><b>Escolha o primeiro cupom</b><span>Ele define o seu bônus. Em loja Junior ou Senior, comece com um dos 4 menores <span class="so-ar">($&nbsp;500, $&nbsp;1.000, $&nbsp;2.000 ou $&nbsp;5.000)</span><span class="so-br">(R$&nbsp;2, R$&nbsp;5, R$&nbsp;10 ou R$&nbsp;20)</span>; em loja de Uso especial, a loja oferece o bônus, que começa com um dos 3 menores <span class="so-ar">($&nbsp;500, $&nbsp;1.000 ou $&nbsp;2.000)</span><span class="so-br">(R$&nbsp;2, R$&nbsp;5 ou R$&nbsp;10)</span>. Pague em dinheiro e complete com um cupom por compra.</span></div>
+      <div class="step"><div class="top"><span class="num">3</span><span data-ic="escalera" data-s="30"></span></div><b>Use um e leve o próximo</b><span>A pessoa que te atende habilita o próximo cupom para você voltar. Fácil e sem trapaça.</span></div>
+    </div>
+    <div class="prog">
+      <div class="bars" id="bars"></div>
+      <div class="example">
+        <span style="font-size:14px;font-weight:700">Exemplo em uma loja Senior</span>
+        <div class="row">
+          <span><b style="color:var(--ph)">10%</b><small>sem uso progressivo</small></span>
+          <span><b>20%</b><small>da 1ª à 4ª</small></span>
+          <span><b style="color:var(--lad)">40%</b><small>na 5ª</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOS CUPONES ================= -->
+<section class="sec" id="cupones">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="t"><span class="eyebrow"><span class="so-ar">Argentina · cupons em pesos</span><span class="so-br">Brasil · cupons em reais</span></span><h2 class="h2">Conheça seu cupom.</h2></div>
+      <p class="lead">Oito valores e uma só lógica: o cupom vale sempre o mesmo. O que muda é a partir de quanto você usa, conforme a categoria da compra.</p>
+    </div>
+    <div class="cup-grid">
+      <div class="cup-left">
+        <div class="cup-top"><div id="bigCoupon" aria-live="polite"></div>
+        <div class="legend3">
+          <div class="lg3"><span class="n">1</span><span><b>O valor</b>Quanto vale na sua compra: <span class="so-ar">de $&nbsp;500 a $&nbsp;100.000</span><span class="so-br">de R$&nbsp;2 a R$&nbsp;500</span>.</span></div>
+          <div class="lg3"><span class="n">2</span><span><b>A legenda</b>A partir de quanto você usa, conforme a categoria que cada loja escolheu.</span></div>
+          <div class="lg3"><span class="n">3</span><span><b>A regra</b>Um cupom por compra em dinheiro.</span></div>
+        </div></div>
+        <div class="especial"><span class="dot">100%</span><p><b>Uso especial.</b> Sozinhos, os cupons não valem nada. <b>Você transforma seus cupons em dinheiro</b> usando na ordem que a loja quer, do menor para o maior: a pessoa que te atende aceita seus cupons igual a dinheiro.</p></div>
+      </div>
+      <div class="calc">
+        <div style="display:flex;flex-direction:column;gap:6px"><h3>A partir de quanto você usa?</h3><span class="sub">Escolha um cupom e veja a compra mínima em cada categoria.</span></div>
+        <div class="vals" id="vals" role="group" aria-label="Valor do cupom"></div>
+        <div class="tbl" id="tbl"></div>
+        <p class="ejemplo" id="ejemplo" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="folha so-br">
+      <div class="folha-t"><h3>A folha em casa por R$&nbsp;5</h3><p>Os 8 cupons, de R$&nbsp;2 a R$&nbsp;500, com a entrega incluída.</p><a class="btn btn--dark" href="https://wa.me/5519996631403?text=Ol%C3%A1%2C%20quero%20pedir%20a%20folha%20de%20cupons%20em%20casa." target="_blank" rel="noopener"><span data-ic="whatsapp" data-c="#F5B700" data-s="18" data-w="2"></span>Pedir a folha</a></div>
+      <div class="collage8" id="collage"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= USO PROGRESIVO ================= -->
+<section class="sec sec--white" id="uso-progresivo">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="t" style="max-width:780px"><span class="eyebrow"><span class="so-ar">Argentina</span><span class="so-br">Brasil</span> · uso progressivo</span><h2 class="h2">Use do menor para o maior.</h2><p class="lead" style="max-width:720px"><b style="color:var(--asf)">Você duplica e quadruplica o seu desconto.</b> Basta começar com um dos quatro menores cupons para terminar com um dos quatro maiores. Cada compra é um pouco maior que a anterior; em troca, o seu desconto também cresce.</p></div>
+      <div class="toggle" role="group" aria-label="Tipo de loja">
+        <button type="button" data-ruta="junior" aria-pressed="false">Loja Junior</button>
+        <button type="button" data-ruta="senior" aria-pressed="true">Loja Senior</button>
+      </div>
+    </div>
+    <div class="starts" id="starts" role="group" aria-label="Primeiro cupom"><span>Comece com</span></div>
+    <div class="route" id="route"></div>
+    <div class="mults">
+      <div class="mult"><b>×2</b><span id="x2"></span></div>
+      <div class="mult"><b style="color:var(--lad)">×4</b><span id="x4"></span></div>
+      <div class="bono">
+        <div class="top"><span class="eyebrow" style="color:var(--ave)">Seu bônus de economia</span><span style="font-size:13px;color:#BDB8AB">5 cupons seguidos</span></div>
+        <div class="eq" id="eq"></div>
+        <p>Os 4 bônus possíveis: <span class="so-ar">$&nbsp;18.500, $&nbsp;38.000, $&nbsp;87.000 e $&nbsp;185.000</span><span class="so-br">R$&nbsp;87, R$&nbsp;185, R$&nbsp;380 e R$&nbsp;870</span>. Você não precisa gastar à toa: basta ordenar as compras que você já ia fazer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= BÔNUS ANUAL ================= -->
+<section class="sec" id="anual">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="t" style="max-width:780px"><span class="eyebrow"><span class="so-ar">Argentina</span><span class="so-br">Brasil</span> · uso especial · 12 meses</span><h2 class="h2">Seus cupons viram dinheiro.</h2><p class="lead" style="max-width:720px">Ideal para fidelizar clientes mensais por 12&nbsp;meses. Com 6 cupons, 3 bônus possíveis: a loja oferece qual deles você pode usar, aceita como primeiro um dos três menores cupons e habilita o seguinte para o próximo consumo, cada valor em dois meses seguidos.</p></div>
+    </div>
+    <div class="anual" id="anualCards"></div>
+  </div>
+</section>
+
+<!-- ================= DÓNDE USARLOS ================= -->
+<section class="sec sec--white sec--lojas" id="donde">
+  <div class="wrap so-ar">
+    <div class="sec-head">
+      <div class="t"><span class="eyebrow">Argentina · uma loja por ramo em cada bairro</span><h2 class="h2">Lojas na Argentina</h2></div>
+      <p class="lead">Lojas que já aceitam os cupons, na região de Buenos Aires. Toque em uma, no mapa ou na lista, para ver o cartaz, o desconto, o endereço e o telefone.</p>
+    </div>
+    <div class="dir-ctrl">
+      <div class="search">
+        <label for="q" class="sr">Buscar loja, ramo ou rua</label>
+        <span data-ic="buscar" data-s="18" data-w="2"></span>
+        <input id="q" type="search" placeholder="Busque uma loja, ramo ou rua" autocomplete="off">
+      </div>
+      <div class="cls-f" id="clsF" role="group" aria-label="Categoria">
+        <button type="button" data-cls="all" aria-pressed="true">Todos</button>
+        <button type="button" data-cls="junior" aria-pressed="false"><i class="lg lg--junior"></i>Junior 5%</button>
+        <button type="button" data-cls="senior" aria-pressed="false"><i class="lg lg--senior"></i>Senior 10%</button>
+        <button type="button" data-cls="especial" aria-pressed="false"><i class="lg lg--especial"></i>Uso especial</button>
+      </div>
+      <div class="sel-wrap">
+        <label for="rubro" class="sr">Ramo</label>
+        <select id="rubro"><option value="">Todos os ramos</option></select>
+        <span data-ic="chev" data-s="16" data-w="2"></span>
+      </div>
+    </div>
+    <div class="dir">
+      <div class="dir-map">
+        <div class="map-card">
+          <div class="map" id="dirMap"></div>
+          <div class="map-legend">
+            <span><i class="lg lg--junior"></i>Junior 5%</span>
+            <span><i class="lg lg--senior"></i>Senior 10%</span>
+            <span><i class="lg lg--especial"></i>Uso especial</span>
+            <span><i class="lg lg--sel"></i>Selecionada</span>
+          </div>
+        </div>
+        <div class="sticker-note"><span aria-hidden="true" style="width: 128px; height: 128px; flex-shrink: 0; border-radius: 50%; background: #F5B700; color: #1C1C1A; box-shadow: 0 5.9px 12.8px rgba(28,28,26,0.2), inset 0 0 0 4.4px #F5B700, inset 0 0 0 5.4px #1C1C1A; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3.4px; text-align: center; line-height: 1;"><span style="display: flex; align-items: center; gap: 2.5px;"><svg width="9.8" height="9.8" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#1C1C1A"></rect><line x1="34.5" y1="13.5" x2="13.5" y2="34.5" stroke="#F5B700" stroke-width="5.5" stroke-linecap="round"></line><circle cx="15" cy="15" r="5.5" fill="#F5B700"></circle><circle cx="33" cy="33" r="5.5" fill="#F5B700"></circle></svg><span style="display: flex; flex-direction: column; align-items: flex-start; gap: 1.2px; white-space: nowrap;"><b style="font-size: 5.4px; font-weight: 900; letter-spacing: 0.08em;">CUPONERAMOS</b><small style="font-size: 2.9px; font-weight: 700; letter-spacing: 0.05em;">CUPONERA – MAPA DAS OFERTAS</small></span></span><span style="font-weight: 800; font-size: 10.3px; letter-spacing: -0.03em;">Aqui você usa<br>seus cupons</span><span style="height: 12.8px; display: flex; align-items: center; padding: 0 5.4px; border-radius: 999px; background: #1C1C1A; color: #F5B700; font-size: 5.9px; font-weight: 800; white-space: nowrap;">SENIOR 10%</span><span style="display: flex; flex-direction: column; align-items: center; gap: 0.5px; white-space: nowrap;"><small style="font-size: 3.7px; font-weight: 700; letter-spacing: 0.06em;">COM O USO PROGRESSIVO, CONSEGUE</small><b style="font-size: 22.6px; font-weight: 900; letter-spacing: -0.04em; line-height: 0.86;">40%</b></span><span style="font-size: 6.6px; font-weight: 900; letter-spacing: 0.16em; white-space: nowrap;">WIN WIN</span></span><p><b>Procure este adesivo na vitrine.</b> <span>Ali você usa seus cupons.</span></p></div>
+        <div class="notes" id="mapNotes"></div>
+      </div>
+      <div>
+        <p class="count" id="count" aria-live="polite"></p>
+        <ul class="list" id="list"></ul>
+        <a class="rubro-cta" href="#quienes-somos"><span><b>Seu ramo está livre no seu bairro?</b> <span>Uma loja por ramo, com exclusividade no bairro.</span></span><span data-ic="flecha" data-s="22" data-w="2"></span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap so-br">
+    <div class="sec-head">
+      <div class="t"><span class="eyebrow">Brasil · uma loja por ramo em cada bairro</span><h2 class="h2">Lojas no Brasil</h2></div>
+      <p class="lead">Em janeiro de 2027 começamos a incluir lojas. Este é o mapa de Araras, SP, onde elas vão aparecer.</p>
+    </div>
+    <div class="br-l">
+      <div>
+        <div class="map-card">
+          <div class="map" role="img" aria-label="Mapa das ruas de Araras, São Paulo">
+            <img src="mapas/araras.svg" width="2000" height="1392" alt="">
+            <svg class="rot" viewBox="0 0 1000 696" aria-hidden="true"><text class="g a" transform="translate(243 500) rotate(-90)" text-anchor="middle">ROD. ANHANGUERA</text><text class="g d" transform="translate(345 236) rotate(0)" text-anchor="middle">AV. DONA RENATA</text><text class="g c" transform="translate(385 330) rotate(0)" text-anchor="middle">CENTRO</text><text class="" transform="translate(402 436) rotate(0)" text-anchor="middle">LAGO MUNICIPAL</text><text class="" transform="translate(519 147) rotate(-55)" text-anchor="middle">AV. FÁBIO DA SILVA PRADO</text><text class="" transform="translate(905 497) rotate(-40)" text-anchor="middle">AV. LUIZ CARLOS TUNES</text><text class="" transform="translate(112 612) rotate(-11)" text-anchor="middle">ROD. WILSON FINARDI</text><g class="esca" transform="translate(24 666)"><rect x="0" y="-16" width="185" height="30" rx="8" fill="#FFFFFF" opacity=".94"/><rect x="10" y="-3" width="121.4" height="5" rx="2" fill="#1C1C1A"/><text x="140" y="4">1 km</text></g><g class="esca" transform="translate(956 40)"><circle r="20" fill="#FFFFFF" opacity=".94"/><path d="M0 -12 L6 4 L0 1 L-6 4 Z" fill="#1C1C1A"/></g></svg>
+            <span class="map-tit"><b>Araras</b>São Paulo</span>
+          </div>
+        </div>
+        <p class="osm">Mapa: © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a></p>
+      </div>
+      <div class="br-cta"><b>Quer a sua loja entre as primeiras do Brasil?</b><span>Uma loja por ramo em cada bairro, com exclusividade. A loja compra a folha a R$&nbsp;2 e pode dar de presente aos seus clientes.</span><a class="btn btn--dark" href="https://wa.me/5519996631403?text=Ol%C3%A1%2C%20quero%20incluir%20minha%20loja%20na%20Cuponera%20Mapa%20das%20Ofertas." target="_blank" rel="noopener"><span data-ic="whatsapp" data-c="#F5B700" data-s="18" data-w="2"></span>Quero incluir minha loja</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= QUIÉNES SOMOS ================= -->
+<section class="sec" id="quienes-somos">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="t"><span class="eyebrow">Quem somos</span><h2 class="h2">Compre mais. Pague menos!</h2></div>
+      <p class="lead">Um método matemático em que todos ganham: consumidores e empreendedores do bairro, protegidos por uma matemática comprovada.</p>
+    </div>
+    <div class="qs">
+      <div class="qs-c qs-c--cons">
+        <div class="txt">
+          <span class="eyebrow">Para o consumidor</span>
+          <h3>O desconto à vista, de volta. Melhor que antes.</h3>
+          <p>Somos aquele desconto à vista que quase sumiu. Trazemos ele de volta em forma de cupons: você paga em dinheiro e completa com um cupom. E, se você compra mais, ganha mais desconto: é o prêmio pela sua fidelidade. Basta usar os cupons do menor para o maior: você vai comprar cada vez mais e economizar mais também. Você só precisa ordenar as compras que ia fazer de qualquer jeito.</p>
+        </div>
+        <div class="receipt" role="group" aria-label="Exemplo de uma compra em uma loja Senior">
+          <span class="eyebrow" style="font-size:12px">Exemplo · Senior 10%</span>
+          <span class="r"><span>Sua compra</span><b><span class="so-ar">$&nbsp;100.000</span><span class="so-br">R$&nbsp;1.000</span></b></span>
+          <span class="r"><span>Cupom</span><b class="tag"><span class="so-ar">−$&nbsp;10.000</span><span class="so-br">−R$&nbsp;100</span></b></span>
+          <span class="tot"><span>Você paga em dinheiro</span><b><span class="so-ar">$&nbsp;90.000</span><span class="so-br">R$&nbsp;900</span></b></span>
+        </div>
+      </div>
+      <div class="qs-c qs-c--emp">
+        <span class="eyebrow" style="color:var(--ave)">Para o empreendedor</span>
+        <h3>Um método matemático que coloca o desconto para trabalhar.</h3>
+        <ul class="checks">
+          <li><i><span data-ic="check" data-s="16" data-w="2.4"></span></i>Em vez de perder, multiplique seu faturamento premiando o consumo.</li>
+          <li><i><span data-ic="check" data-s="16" data-w="2.4"></span></i>Como é um prêmio ao consumo, você não precisa aumentar preços para aceitar.</li>
+          <li><i><span data-ic="check" data-s="16" data-w="2.4"></span></i>Rentabilidade total.</li>
         </ul>
-
+        <div class="pills" style="margin-top:6px"><a class="btn btn--ave so-ar" href="https://wa.me/5491133146851" target="_blank" rel="noopener">Quero incluir minha loja</a><a class="btn btn--ave so-br" href="https://wa.me/5519996631403?text=Ol%C3%A1%2C%20quero%20incluir%20minha%20loja%20na%20Cuponera%20Mapa%20das%20Ofertas." target="_blank" rel="noopener">Quero incluir minha loja</a></div>
+      </div>
     </div>
-    <header>
-        <img id="logo" src="./assets/logo.png" alt="">
-        <div class="containerHeader">
-            <div class="input">
-                <i class="fas fa-search-dollar" id="searchButton"></i>
-                <form id="searchForm" action="./search-results.html">
-                    <input type="search" name="search" id="search"
-                        placeholder="Establecimiento || Rubro de actividad...">
-                </form>
-            </div>
-            <div class="menu">
-                <div class="line"></div>
-                <div class="line"></div>
-                <div class="line"></div>
-            </div>
-            <div class="links">
-                <a href="./index.html">Home</a>
-                <a href="./about.html">Quien Somos</a>
-                <a href="./stores.html">Establecimientos</a>
-                <a href="./contact.html">Contacto</a>
-            </div>
-
-        </div>
-    </header>
-
-    <div class="containerBody">
-        <main>
-            <div class="principal">
-                <h1>Mapa de las Ofertas</h1>
-                <h2>CUPONERAMOS</h2>
-                <h3>AHORRA SIEMPRE UN CUPÓN EN CADA COMPRA!</h3>
-                <button id="howWorks"> <i class="fas fa-tools"></i> DONDE USAR</button>
-                <button id="howUse"> <i class="fas fa-money-bill-alt"></i> COMO USAR</button>
-                <button id="howItIs"> <img src="./assets/cupons.png" alt=""> COMO SON</button>
-            </div>
-            <div class="distribution">
-                <h1>ESCOGE TU CATEGORÍA Y COLOCA TU DESCUENTO A TRABAJAR PARA VOS PERMANENTEMENTE</h1>
-                <div class="map">
-                     <img src="./assets/escotu.jpg" alt="Hero">
-                </div>
-                
-            </div>
-        </main>
+    <p class="eyebrow" style="margin-top:40px">Para lojas · É muito fácil começar: basta um cartaz e os cupons da Cuponera Mapa das Ofertas</p>
+    <div class="cats">
+      <div class="cat"><span class="c" style="background:#fff;box-shadow:inset 0 0 0 4px #fff,inset 0 0 0 5.5px var(--asf)">5%</span><b>JUNIOR</b><span>5% com qualquer cupom. Com o uso progressivo, chega a 20%.</span></div>
+      <div class="cat"><span class="c" style="background:var(--rio);color:#fff;box-shadow:inset 0 0 0 4px var(--rio),inset 0 0 0 5.5px #fff">10%</span><b>SENIOR</b><span>10% com qualquer cupom. Com o uso progressivo, chega a 40%.</span></div>
+      <div class="cat"><span class="c" style="background:var(--asf);color:var(--ave);box-shadow:inset 0 0 0 4px var(--asf),inset 0 0 0 5.5px var(--ave)">100%</span><b>USO ESPECIAL</b><span>Na ordem que a loja quer, os cupons valem como dinheiro.</span></div>
+      <div class="excl"><span class="eyebrow">Exclusividade</span><b>1 ramo = 1 loja, em cada bairro.</b><span>Oferecemos exclusividade na região. A loja <span class="so-ar">pode dar a folha de presente</span><span class="so-br">compra a folha a R$&nbsp;2 e pode dar de presente</span> aos seus clientes.</span></div>
     </div>
-    <footer>
-        <div class="footerText">
-            <p style="font-weight: bold; color:chartreuse">MÉTODO MATEMÁTICO - Construye la facturación de cualquier emprendimiento ofreciendo descuentos en la forma de BONOS DE AHORRO.</p><br>
-            <p style="text-align: center">CONTACTO:</p>
-        </div>
-        <div class="social">
-            <a href="https://www.facebook.com/Cuponeramos">
-                <img src="./assets/Facebook.png" alt="">
-                <p>@MapadelasOfertas</p>
-            </a>
+  </div>
+</section>
 
-            <a href="https://www.instagram.com/cuponeramos">
-                <img src="./assets/instagram.png" alt="">
-                <p>@MapadelasOfertas</p>
-            </a>
-
-            <a href="https://api.whatsapp.com/send?phone=5491133146851">
-                <img src="./assets/Whatsapp.png" alt="">
-                <p>(11) 3314-6851 - Andrés</p>
-            </a>
+<!-- ================= CONTACTO ================= -->
+<section class="sec sec--white" id="contacto">
+  <div class="wrap ct">
+    <div>
+      <div style="display:flex;flex-direction:column;gap:14px"><span class="eyebrow">Contato</span><h2 class="h2">Fale com a gente.</h2><p class="lead"><span class="so-ar">Para incluir sua loja ou tirar uma dúvida.</span><span class="so-br">Para pedir a folha em casa, incluir sua loja ou tirar uma dúvida.</span></p></div>
+      <div class="ct-rows">
+        <div class="ct-row so-ar">
+          <span class="i i--ave"><span data-ic="whatsapp" data-s="26" data-w="1.9"></span></span>
+          <span class="t"><small>WHATSAPP · ARGENTINA</small><b>+54 9 11 3314-6851</b></span>
+          <button class="copy" type="button" data-copy="+54 9 11 3314-6851">Copiar</button>
         </div>
-        <div class="footerText">
-            <p>© 2019 — 2025 Privacy - Terms</p>
+        <div class="ct-row so-br">
+          <span class="i i--ave"><span data-ic="whatsapp" data-s="26" data-w="1.9"></span></span>
+          <span class="t"><small>WHATSAPP · BRASIL</small><b>+55 19 99663-1403</b></span>
+          <button class="copy" type="button" data-copy="+55 19 99663-1403">Copiar</button>
         </div>
-    </footer>
-    <div class="modal-overlay">
-        <!-- <div class="modal">
-            <div class="howItWorks">
-                <div class="textModal">
-                    <h4>USTED PAGA LA CUENTA EN EFECTIVO Y PODRÁ COMPLETAR SU PAGO CON UNO DE NUESTROS CUPONES EN CUALQUIERA DE LOS ESTABLECIMIENTOS HABILITADOS</h4>
-                    <p>Siempre le ofrecemos un descuento, puede ser desde hasta 5%, 10% o 20%. Depende de la categoría <small>[Junior, Senior, Master]</small> de COMPRA MÍNIMA escogida por cada establecimiento habilitado. <br><br> Verificque la categoría que escogió cada establecimiento y <a href="./stores.html">descubra los establecimientos comerciales</a>  de su comuna que más valor le dan a su dinero aceptando nuestros cupones!</p>
-                    <h4>LOS PUEDE BUSCAR USTED MISMO O RECIBIRLOS EN SU CASA EN LAS COMUNAS 6 Y 7</h4> 
-                    <p>Si desea economizar dinero y vive en la Comuna 6 recíbalos en su casa, solicitas la colección completa ($20 $50 $100 $200 $500 $1.000) por mensaje a nuestra página y la recibes gratis en su casa, el costo de la entrega se la paga usted al entregador después de recibir todos los cupones. </p>
-
-                    <h3>LLEVE SIEMPRE EN SU CARTERA NUESTROS CUPONES PARA ECONOMIZAR SU DINERO</h4>
-                </div>
-                <div class="imageModal">
-                    <img src="./assets/ComoFunciona.png" alt="">
-                </div>
-            </div>
-            <div class="closeModal">
-                <span> CERRAR</span>
-            </div>
-        </div> -->
+        <a class="ct-row" href="https://www.cuponeramos.com" target="_blank" rel="noopener"><span class="i"><span data-ic="comercio" data-s="26" data-w="1.9"></span></span><span class="t"><small>SITE</small><b>www.cuponeramos.com</b></span></a>
+      </div>
     </div>
-    <script src="./scriptIndex.js"></script>
-    <script src="./scriptMenu.js"></script>
-    <script src="./search.js"></script>
-</body>
+    <form class="form" id="form" novalidate>
+      <div class="field"><label for="f-nombre">Nome</label><input id="f-nombre" type="text" autocomplete="name" required></div>
+      <div class="field"><label for="f-motivo">Motivo</label><select id="f-motivo"><option>Quero incluir minha loja</option><option>Tenho uma dúvida</option></select></div>
+      <div class="field"><label for="f-msg">Mensagem</label><textarea id="f-msg" rows="5" placeholder="Conte seu bairro ou sua loja"></textarea></div>
+      <p class="err" id="f-err" hidden>Escreva seu nome para poder enviar a mensagem.</p>
+      <a class="btn btn--dark" id="f-send" style="align-self:flex-start" href="https://wa.me/5491133146851" target="_blank" rel="noopener"><span data-ic="whatsapp" data-c="#F5B700" data-s="18" data-w="2"></span>Enviar pelo WhatsApp</a>
+      <p class="hint">O WhatsApp abre com sua mensagem pronta; você envia por lá.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="ftr">
+  <div class="wrap">
+    <div class="g">
+      <div class="col" style="gap:16px">
+        <span style="display:flex;align-items:center;gap:12px"><span data-l2="48"></span><span style="display:flex;flex-direction:column;gap:6px"><b style="font-size:24px;line-height:1;font-weight:900;letter-spacing:.06em;color:#fff">CUPONERAMOS</b><span class="pill-cn">CUPONERA – MAPA DAS OFERTAS</span></span></span>
+        <span style="font-size:16px;color:#BDB8AB">Fidelidade premiada – Compre mais. Pague menos!</span><span style="font-size:14px;color:#A7A294">Sistema de fidelização com cupons de desconto progressivo.</span>
+      </div>
+      <nav class="col" aria-label="Rodapé">
+        <h4>O SITE</h4>
+        <a href="#como-funciona">Como funciona</a><a href="#cupones">Os cupons</a><a href="#uso-progresivo">Bônus</a><a href="#anual">Bônus anual</a><a href="#donde">Lojas</a><a href="#quienes-somos">Quem somos</a><a href="#contacto">Contato</a>
+      </nav>
+      <div class="col">
+        <h4>CONTATO</h4>
+        <a href="https://wa.me/5491133146851" target="_blank" rel="noopener">Argentina · +54 9 11 3314-6851</a>
+        <a href="https://wa.me/5519996631403" target="_blank" rel="noopener">Brasil · +55 19 99663-1403</a>
+        <a href="https://www.cuponeramos.com" target="_blank" rel="noopener">www.cuponeramos.com</a>
+      </div>
+    </div>
+    <div class="legal"><span>Um cupom por compra em dinheiro · Não jogue os cupons na rua</span><span>© 2019 — 2026 · Cuponeramos – Cuponera Mapa das Ofertas</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+function iniciar(STORES) {
+  'use strict';
+  // ------------------------------------------------------------------ data
+  // As lojas ficam em dados/lojas.json (editável pelo painel em /admin).
 
 
-</html>
+  const VALS_BR = [ // folha do Brasil, em reais
+    { n: 2, label: 'R$\u00a02', main: '#EFEAE0', fg: '#1C1C1A', stub: '#1C1C1A', sfg: '#F5B700', sq: '#1C1C1A', gl: '#EFEAE0' },
+    { n: 5, label: 'R$\u00a05', main: '#2F6B4F', fg: '#FFFFFF', stub: '#1C1C1A', sfg: '#F5B700', sq: '#1C1C1A', gl: '#2F6B4F' },
+    { n: 10, label: 'R$\u00a010', main: '#2C63A8', fg: '#FFFFFF', stub: '#1C1C1A', sfg: '#F5B700', sq: '#1C1C1A', gl: '#2C63A8' },
+    { n: 20, label: 'R$\u00a020', main: '#E4502B', fg: '#1C1C1A', stub: '#1C1C1A', sfg: '#F5B700', sq: '#1C1C1A', gl: '#E4502B' },
+    { n: 50, label: 'R$\u00a050', main: '#1C1C1A', fg: '#F5B700', stub: '#F5B700', sfg: '#1C1C1A', sq: '#F5B700', gl: '#1C1C1A' },
+    { n: 100, label: 'R$\u00a0100', main: '#F5B700', fg: '#1C1C1A', stub: '#1C1C1A', sfg: '#F5B700', sq: '#1C1C1A', gl: '#F5B700' },
+    { n: 200, label: 'R$\u00a0200', main: '#5B3F8F', fg: '#FFFFFF', stub: '#1C1C1A', sfg: '#F5B700', sq: '#1C1C1A', gl: '#5B3F8F' },
+    { n: 500, label: 'R$\u00a0500', main: '#8A2E3F', fg: '#FFFFFF', stub: '#1C1C1A', sfg: '#F5B700', sq: '#1C1C1A', gl: '#8A2E3F' }
+  ];
+  // folha da Argentina, em pesos: mesma ordem e mesmos fatores da folha do Brasil
+  const moneyAR = (n) => '$\u00a0' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const VALS_AR = [500, 1000, 2000, 5000, 10000, 20000, 50000, 100000].map((n, i) => Object.assign({}, VALS_BR[i], { n: n, label: moneyAR(n) }));
+  // o país escolhido define a moeda de toda a página
+  let PAIS = 'AR', VALS = VALS_AR, money = moneyAR;
+  const soma = (V, de, k) => V.slice(de, de + k).reduce((t, v) => t + v.n, 0);
+  const CATS = [
+    { cat: 'Junior', pct: '5%', f: 20 }, { cat: 'Senior', pct: '10%', f: 10 }, { cat: 'Master', pct: '20%', f: 5 },
+    { cat: 'Extra', pct: '40%', f: 2.5 }, { cat: 'Black Friday', pct: '50%', f: 2 }
+  ];
+  const CLS = {
+    junior: { label: 'Junior 5%', f: 20, prog: ['10%', '20%'] },
+    senior: { label: 'Senior 10%', f: 10, prog: ['20%', '40%'] },
+    especial: { label: 'Uso especial', f: 0 }
+  };
+  const RUTAS = {
+    junior: { base: '5%', tipo: 'Loja Junior: 5% com qualquer cupom.', cats: [['Senior', '10%', 10], ['Master', '20%', 5]], x2: 'da 1ª à 4ª compra: de 5% para 10%', x4: 'na 5ª compra: de 5% para 20%' },
+    senior: { base: '10%', tipo: 'Loja Senior: 10% com qualquer cupom.', cats: [['Master', '20%', 5], ['Extra', '40%', 2.5]], x2: 'da 1ª à 4ª compra: de 10% para 20%', x4: 'na 5ª compra: de 10% para 40%' }
+  };
+  const moneyBR = (n) => { const c = Math.round(n * 100); const i = String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); return 'R$\u00a0' + i + (c % 100 ? ',' + String(c % 100).padStart(2, '0') : ''); };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
+  // ------------------------------------------------------------------ icons
+  const ICONS = {
+    cupon: '<path d="M3 7 H21 V10 A2 2 0 0 0 21 14 V17 H3 V14 A2 2 0 0 0 3 10 Z" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/><path d="M15 7.5 V16.5" stroke="@c" stroke-width="@w" stroke-dasharray="1.5 2"/>',
+    efectivo: '<rect x="2" y="6" width="20" height="12" rx="2" fill="none" stroke="@c" stroke-width="@w"/><circle cx="12" cy="12" r="3" fill="none" stroke="@c" stroke-width="@w"/>',
+    escalera: '<polyline points="3,19 8,19 8,14 13,14 13,9 18,9 18,4 21,4" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/>',
+    buscar: '<circle cx="11" cy="11" r="7" fill="none" stroke="@c" stroke-width="@w"/><path d="M16.5 16.5 L21 21" stroke="@c" stroke-width="@w" stroke-linecap="round"/>',
+    whatsapp: '<path d="M4 20 L5.3 16.2 A8 8 0 1 1 8 18.8 Z" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/>',
+    domicilio: '<path d="M3.5 11 L12 4 L20.5 11 V20 H3.5 Z" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/><path d="M9.5 20 V14.5 H14.5 V20" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/>',
+    comercio: '<path d="M3 9.5 L4.8 4 H19.2 L21 9.5 Z" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/><path d="M4.5 9.5 V20 H19.5 V9.5" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/><path d="M10 20 V14 H14 V20" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/>',
+    instagram: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="@c" stroke-width="@w"/><circle cx="12" cy="12" r="4" fill="none" stroke="@c" stroke-width="@w"/><circle cx="17" cy="7" r="1.1" fill="@c"/>',
+    facebook: '<path d="M14 21 V13 H17 L17.5 9.5 H14 V7.6 C14 6.6 14.4 6 15.6 6 H17.6 V3 H14.8 C11.8 3 10.5 4.7 10.5 7.4 V9.5 H8 V13 H10.5 V21" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/>',
+    menu: '<path d="M4 7 H20 M4 12 H20 M4 17 H20" stroke="@c" stroke-width="@w" stroke-linecap="round"/>',
+    cerrar: '<path d="M6 6 L18 18 M18 6 L6 18" stroke="@c" stroke-width="@w" stroke-linecap="round"/>',
+    flecha: '<path d="M5 12 H19 M13 6 L19 12 L13 18" fill="none" stroke="@c" stroke-width="@w" stroke-linecap="round" stroke-linejoin="round"/>',
+    check: '<path d="M5 12.5 L10 17.5 L19 7" fill="none" stroke="@c" stroke-width="@w" stroke-linecap="round" stroke-linejoin="round"/>',
+    chev: '<path d="M6 9 L12 15 L18 9" fill="none" stroke="@c" stroke-width="@w" stroke-linecap="round" stroke-linejoin="round"/>',
+    pin: '<path d="M12 21.5 C12 21.5 4.5 14.8 4.5 9.5 A7.5 7.5 0 0 1 19.5 9.5 C19.5 14.8 12 21.5 12 21.5 Z" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.6" fill="none" stroke="@c" stroke-width="@w"/>',
+    tel: '<path d="M5 4 H9 L11 9 L8.5 10.5 A11 11 0 0 0 13.5 15.5 L15 13 L20 15 V19 A2 2 0 0 1 18 21 A16 16 0 0 1 3 6 A2 2 0 0 1 5 4 Z" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/>',
+    reloj: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="@c" stroke-width="@w"/><path d="M12 7 V12 L15.5 14" fill="none" stroke="@c" stroke-width="@w" stroke-linecap="round" stroke-linejoin="round"/>',
+    web: '<circle cx="12" cy="12" r="8.5" fill="none" stroke="@c" stroke-width="@w"/><path d="M3.5 12 H20.5 M12 3.5 C8.5 8 8.5 16 12 20.5 C15.5 16 15.5 8 12 3.5" fill="none" stroke="@c" stroke-width="@w"/>',
+    mail: '<rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="@c" stroke-width="@w"/><path d="M3.5 7 L12 13 L20.5 7" fill="none" stroke="@c" stroke-width="@w" stroke-linejoin="round"/>'
+  };
+  const icon = (name, s = 24, c = '#1C1C1A', w = 1.6) => '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" aria-hidden="true">' + ICONS[name].replace(/@c/g, c).replace(/@w/g, w) + '</svg>';
+  const l2 = (s, sq = '#F5B700', gl = '#1C1C1A') => '<svg class="ic" width="' + s + '" height="' + s + '" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="' + sq + '"/><line x1="34.5" y1="13.5" x2="13.5" y2="34.5" stroke="' + gl + '" stroke-width="5.5" stroke-linecap="round"/><circle cx="15" cy="15" r="5.5" fill="' + gl + '"/><circle cx="33" cy="33" r="5.5" fill="' + gl + '"/></svg>';
+  const PIN = 'M24 46 C24 46 8 30.5 8 19 A16 16 0 0 1 40 19 C40 30.5 24 46 24 46 Z';
+  const pinG = (fill, notch, pct) => '<path d="' + PIN + '" fill="' + fill + '"/><circle cx="8" cy="19" r="3.6" fill="' + notch + '"/><circle cx="40" cy="19" r="3.6" fill="' + notch + '"/>' +
+    (pct ? '<line x1="29" y1="13.5" x2="19" y2="24.5" stroke="' + pct + '" stroke-width="2.6" stroke-linecap="round"/><circle cx="19.5" cy="14" r="2.6" fill="' + pct + '"/><circle cx="28.5" cy="24" r="2.6" fill="' + pct + '"/>' : '');
+
+  document.querySelectorAll('[data-ic]').forEach((el) => { el.outerHTML = icon(el.dataset.ic, +(el.dataset.s || 24), el.dataset.c || '#1C1C1A', el.dataset.w || 1.6); });
+  document.querySelectorAll('[data-l2]').forEach((el) => { el.innerHTML = l2(+el.dataset.l2, el.dataset.sq, el.dataset.gl); el.style.display = 'inline-flex'; });
+
+  // ------------------------------------------------------------------ coupon svg
+  // Cupons do Andrés: folha em pesos (cupons/ar-*.jpg) e folha do Brasil (cupons/cupom-*.jpg).
+  const couponBR = (i) => '<img class="cupon-svg cupon-img" loading="lazy" src="cupons/cupom-' + VALS_BR[i].n + '.jpg" width="720" height="540" alt="Cupom de ' + VALS_BR[i].label + ', com a compra mínima de cada categoria">';
+  function couponSVG(i) {
+    if (PAIS === 'BR') return couponBR(i);
+    const v = VALS[i];
+    if (i === 7) return '<div class="cup-tile"><b>CUPONERAMOS</b><span>Cupom de desconto progressivo</span><strong>' + v.label + '</strong><span>Um cupom por compra em dinheiro</span></div>';
+    return '<img class="cupon-svg cupon-img" src="cupons/ar-' + v.n + '.jpg" width="640" height="474" alt="Cupom de ' + v.label + ', em espanhol, com a compra mínima de cada categoria">';
+  }
+
+  // ------------------------------------------------------------------ map
+  const B = { w: -58.4800, e: -58.4255, n: -34.6068, s: -34.6380 };
+  const MW = 1000, MH = 696;
+  const proj = (lon, lat) => [(lon - B.w) / (B.e - B.w) * MW, (B.n - lat) / (B.n - B.s) * MH];
+  const onMap = (s) => s.lon != null && s.lon >= B.w && s.lon <= B.e && s.lat <= B.n && s.lat >= B.s;
+  function mapBG(mini) {
+    const ll = (a) => a.map((p) => proj(p[0], p[1]).map((n) => +n.toFixed(1)));
+    const riv = ll([[-58.42346, -34.61263], [-58.42888, -34.61503], [-58.43378, -34.61720], [-58.44014, -34.62002], [-58.44565, -34.62249], [-58.45181, -34.62486], [-58.45770, -34.62716], [-58.46258, -34.62889], [-58.46809, -34.63043], [-58.47331, -34.63185], [-58.47762, -34.63291], [-58.48315, -34.63429]]); // 4100 a 8500
+    const goy = ll([[-58.42772, -34.62527], [-58.43122, -34.62563], [-58.43407, -34.62593], [-58.43756, -34.62616], [-58.44076, -34.62654], [-58.44309, -34.62683], [-58.44527, -34.62722], [-58.44828, -34.62782], [-58.45235, -34.62858]]); // 30 a 1700
+    const pts = (a) => a.map((p) => p.join(',')).join(' ');
+    const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI;
+    const lbl = (a, b, t, fill) => {
+      const mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2;
+      let an = ang(a, b); if (an > 90 || an < -90) an += 180;
+      return '<text transform="translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ') rotate(' + an.toFixed(1) + ')" text-anchor="middle" dy="4" font-family="Archivo, sans-serif" font-size="' + (mini ? 15 : 12) + '" font-weight="800" letter-spacing="2" fill="' + fill + '">' + t + '</text>';
+    };
+    const sb = 100.3;
+    return '<svg viewBox="0 0 ' + MW + ' ' + MH + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true">' +
+      '<defs><pattern id="mz' + (mini ? 'm' : 'd') + '" width="20.06" height="20.06" patternUnits="userSpaceOnUse"><rect x="1.8" y="1.8" width="16.5" height="16.5" rx="3" fill="#EFEAE0"/></pattern></defs>' +
+      '<rect width="' + MW + '" height="' + MH + '" fill="#FFFFFF"/><rect width="' + MW + '" height="' + MH + '" fill="url(#mz' + (mini ? 'm' : 'd') + ')"/>' +
+      '<polyline points="' + pts(goy) + '" fill="none" stroke="#FFFFFF" stroke-width="' + (mini ? 16 : 13) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<polyline points="' + pts(riv) + '" fill="none" stroke="#F5B700" stroke-width="' + (mini ? 24 : 20) + '" stroke-linecap="round" stroke-linejoin="round"/>' +
+      lbl(riv[1], riv[3], 'AV. RIVADAVIA', '#1C1C1A') + lbl(goy[3], goy[6], 'AV. PEDRO GOYENA', '#6A665C') +
+      (mini ? '' : '<g transform="translate(24 ' + (MH - 30) + ')"><rect x="0" y="-16" width="' + (sb + 64) + '" height="30" rx="8" fill="#FFFFFF" opacity=".92"/><rect x="10" y="-3" width="' + sb + '" height="5" rx="2" fill="#1C1C1A"/><text x="' + (sb + 18) + '" y="3" font-family="Archivo, sans-serif" font-size="12" font-weight="700" fill="#1C1C1A">500 m</text></g>' +
+        '<g transform="translate(' + (MW - 44) + ' 40)"><circle r="20" fill="#FFFFFF" opacity=".92"/><path d="M0 -12 L6 4 L0 1 L-6 4 Z" fill="#1C1C1A"/><text y="16" text-anchor="middle" font-family="Archivo, sans-serif" font-size="10" font-weight="800" fill="#1C1C1A">N</text></g>') +
+      '</svg>';
+  }
+  function pinHTML(s, interactive) {
+    const [x, y] = POS[s.id];
+    const inner = '<svg viewBox="0 0 48 48" aria-hidden="true"><path class="b" d="' + PIN + '"/><circle class="n" cx="8" cy="19" r="3.6"/><circle class="n" cx="40" cy="19" r="3.6"/><g class="pc"><line x1="29" y1="13.5" x2="19" y2="24.5" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/><circle cx="19.5" cy="14" r="2.6" fill="#FFFFFF"/><circle cx="28.5" cy="24" r="2.6" fill="#FFFFFF"/></g></svg>';
+    const st = 'left:' + (x / MW * 100).toFixed(2) + '%;top:' + (y / MH * 100).toFixed(2) + '%';
+    if (!interactive) return '<span class="pin pin--' + s.cls + '" style="' + st + '">' + inner + '</span>';
+    return '<button type="button" class="pin pin--' + s.cls + '" data-id="' + s.id + '" style="' + st + '" aria-label="' + esc(s.name + ', ' + CLS[s.cls].label) + '">' + inner + '</button>';
+  }
+
+  // ------------------------------------------------------------------ hero
+  const mapped = STORES.filter(onMap);
+  // Lojas vizinhas (a poucos metros) se separam um pouco no desenho para dar para tocar em cada pin.
+  const POS = {};
+  mapped.forEach((s) => { POS[s.id] = proj(s.lon, s.lat); });
+  for (let k = 0; k < 80; k++) mapped.forEach((a, i) => mapped.slice(i + 1).forEach((b) => {
+    const p = POS[a.id], q = POS[b.id]; let dx = q[0] - p[0], dy = q[1] - p[1]; const d = Math.hypot(dx, dy) || 1, min = 38;
+    if (d < min) { const m = (min - d) / 2 / d; p[0] -= dx * m; p[1] -= dy * m; q[0] += dx * m; q[1] += dy * m; }
+  }));
+  document.getElementById('heroMap').innerHTML = mapBG(true) + mapped.map((s) => pinHTML(s, false)).join('');
+  const cnt = (c) => STORES.filter((s) => s.cls === c).length;
+  document.getElementById('heroN').textContent = STORES.length;
+  document.getElementById('arN').textContent = STORES.length + ' lojas';
+  document.getElementById('heroSplit').textContent = cnt('junior') + ' Junior · ' + cnt('senior') + ' Senior · ' + cnt('especial') + ' Uso especial';
+
+  // ------------------------------------------------------------------ bars
+  const renderBars = () => { document.getElementById('bars').innerHTML = VALS.map((v, i) => '<div class="bar" style="height:' + (56 + i * 14) + 'px;background:' + v.main + ';color:' + v.fg + '">' + (PAIS === 'BR' || v.n < 1000 ? v.label : v.n / 1000 + '\u00a0mil') + '</div>').join(''); };
+
+  // ------------------------------------------------------------------ calculator
+  let vi = 5;
+  const valsEl = document.getElementById('vals');
+  const renderVals = () => { valsEl.innerHTML = VALS.map((v, i) => '<button type="button" data-v="' + i + '" style="background:' + v.main + ';color:' + v.fg + '" aria-pressed="' + (i === vi) + '">' + v.label + '</button>').join(''); };
+  function renderCalc() {
+    const V = VALS[vi];
+    document.getElementById('bigCoupon').innerHTML = couponSVG(vi);
+    valsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.v === vi)));
+    document.getElementById('tbl').innerHTML = '<div class="r"><span>Categoria</span><span>A partir de</span><span>Desconto</span></div>' +
+      CATS.map((c) => '<div class="r"><span>' + c.cat + '</span><b>' + money(V.n * c.f) + '</b><b>' + c.pct + '</b></div>').join('');
+    document.getElementById('ejemplo').textContent = 'Exemplo: em uma loja Senior, com seu cupom de ' + V.label + ' você compra ' + money(V.n * 10) + ' e paga ' + money(V.n * 9) + ' em dinheiro.';
+  }
+  valsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; vi = +b.dataset.v; renderCalc(); });
+
+  // ------------------------------------------------------------------ route
+  let ruta = 'senior', s0 = 1;
+  const pinSVG = (size, last) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 48 48" aria-hidden="true" style="margin-left:-' + size / 2 + 'px;top:' + (last ? -28 : -10) + 'px;' + (last ? 'filter:drop-shadow(0 6px 8px rgba(28,28,26,.25))' : '') + '">' +
+    (last ? pinG('#E4502B', '#FFFFFF', '#FFFFFF').replace('<path ', '<path stroke="#FFFFFF" stroke-width="2.5" ') : pinG('#1C1C1A', '#FFFFFF').replace('<path ', '<path stroke="#FFFFFF" stroke-width="3" ')) + '</svg>';
+  const startsEl = document.getElementById('starts');
+  const renderStarts = () => { startsEl.innerHTML = '<span>Comece com</span>' + [0, 1, 2, 3].map((i) => '<button type="button" data-s0="' + i + '" style="background:' + VALS[i].main + ';color:' + VALS[i].fg + '" aria-pressed="' + (i === s0) + '">' + VALS[i].label + '</button>').join(''); };
+  startsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; s0 = +b.dataset.s0; renderRoute(); });
+  function renderRoute() {
+    const R = RUTAS[ruta];
+    const mob = window.matchMedia('(max-width:980px)').matches;
+    let h = '<span class="ave" aria-hidden="true"></span><span class="ave-l" aria-hidden="true">MESMA LOJA →</span>';
+    h += '<div class="stop stop--start"><span class="cp"><small>Sem uso progressivo</small><b>' + R.base + '</b></span><span class="pz"><span class="dot0"></span></span><span class="res"><span class="c">PONTO DE PARTIDA</span><span>' + R.tipo + '</span></span></div>';
+    let sum = 0; const parts = [];
+    for (let i = 0; i < 5; i++) {
+      const V = VALS[s0 + i]; const last = i === 4; const st = last ? R.cats[1] : R.cats[0];
+      sum += V.n; parts.push(V.label);
+      const ps = mob ? (last ? 44 : 32) : (last ? 58 : 40);
+      const svg = pinSVG(ps, last).replace('top:' + (last ? -28 : -10) + 'px', 'top:' + (mob ? (last ? 6 : 12) : (last ? -28 : -10)) + 'px');
+      h += '<div class="stop"><span class="cp" style="background:' + V.main + ';color:' + V.fg + '"><small>' + (i + 1) + 'ª compra</small><b>' + V.label + '</b></span>' +
+        '<span class="pz">' + svg + '</span>' +
+        '<span class="res"><span class="c">' + st[0].toUpperCase() + '</span><b style="color:' + (last ? '#E4502B' : '#1C1C1A') + '">' + st[1] + '</b><span>compra mín. ' + money(V.n * st[2]) + '</span></span></div>';
+    }
+    document.getElementById('route').innerHTML = h;
+    document.getElementById('eq').innerHTML = parts.map((x) => '<span>' + x + '</span>').join('<span>+</span>') + '<span>=</span><b>' + money(sum) + '</b>';
+    document.getElementById('x2').textContent = R.x2;
+    document.getElementById('x4').textContent = R.x4;
+    document.querySelectorAll('[data-ruta]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ruta === ruta)));
+    startsEl.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.s0 === s0)));
+  }
+  document.querySelectorAll('[data-ruta]').forEach((b) => b.addEventListener('click', () => { ruta = b.dataset.ruta; renderRoute(); }));
+  window.matchMedia('(max-width:980px)').addEventListener('change', renderRoute);
+
+  // ------------------------------------------------------------------ anual
+  const renderAnual = () => { document.getElementById('anualCards').innerHTML = [0, 1, 2].map((s) => {
+    const six = VALS.slice(s, s + 6); let tot = 0;
+    const rows = six.map((v, k) => { tot += 2 * v.n; return '<li><span>' + (2 * k + 1) + 'º e ' + (2 * k + 2) + 'º mês</span><i style="background:' + v.main + ';color:' + v.fg + '">' + v.label + '</i><b>' + money(2 * v.n) + '</b></li>'; }).join('');
+    return '<div class="an' + (s === 2 ? ' an--hl' : '') + '"><div class="t"><small>Começa com</small><i style="font-style:normal;padding:6px 12px;border-radius:10px;font-weight:800;background:' + six[0].main + ';color:' + six[0].fg + '">' + six[0].label + '</i></div><ul>' + rows + '</ul><div class="tot"><span>Em 12 meses</span><b>' + money(tot) + '</b></div><div class="cons">Indicado para consumo mensal a partir de <b>' + money(2 * six[5].n) + '</b>, o dobro do maior cupom.</div></div>';
+  }).join(''); };
+
+  // ------------------------------------------------------------------ directory
+  const state = { q: '', cls: 'all', rubro: '', sel: null, open: null };
+  const rubros = [...new Set(STORES.map((s) => s.cat))].sort((a, b) => a.localeCompare(b, 'es'));
+  const rubroEl = document.getElementById('rubro');
+  rubroEl.insertAdjacentHTML('beforeend', rubros.map((r) => '<option value="' + esc(r) + '">' + esc(r) + '</option>').join(''));
+  const dirMap = document.getElementById('dirMap');
+  dirMap.innerHTML = mapBG(false) + mapped.map((s) => pinHTML(s, true)).join('');
+  const outside = STORES.filter((s) => s.lon != null && !onMap(s));
+  const noLoc = STORES.filter((s) => s.lon == null);
+  document.getElementById('mapNotes').innerHTML =
+    '<span>Os cartazes das lojas estão em espanhol.</span>' +
+    (outside.length + noLoc.length ? '<span>Fora do mapa: ' + outside.concat(noLoc).map((s) => esc(s.name) + (s.bairro ? ' (' + esc(s.bairro) + ')' : '')).join(', ') + '.</span>' : '');
+
+  const initials = (n) => { const w = n.replace(/[\[\]]/g, '').replace(/^Nome d[aoe]s? /i, '').replace(/[·–-]/g, ' ').split(/\s+/).filter((x) => x && !/^(la|el|los|las|de|da|do|y|e)$/i.test(x)); if (!w.length) return n[0]; return w.length === 1 ? w[0].slice(0, 2).replace(/^./, (c) => c.toUpperCase()) : w.slice(0, 2).map((x) => x[0].toUpperCase()).join(''); };
+  const mapsURL = (s) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(s.q);
+
+  const lugar = (s) => [s.addr, s.bairro].filter(Boolean).join(' · ') || 'Sem endereço publicado';
+  const cartazAlt = (s) => 'Cartaz de ' + s.name + ', em espanhol: ' + (s.cls === 'especial' ? 'uso especial, 100%' : CLS[s.cls].prog[1] + ' na 5ª compra e ' + CLS[s.cls].prog[0] + ' nas 4 anteriores');
+  const linha = (ic, txt, copia) => '<span class="l">' + icon(ic, 20, '#1C1C1A', 1.8) + '<span>' + esc(txt) + '</span>' + (copia ? '<button class="copy" type="button" data-copy="' + esc(copia) + '">Copiar</button>' : '') + '</span>';
+  function detailHTML(s) {
+    const c = CLS[s.cls];
+    let h = s.cartaz ? '<img class="cartaz" src="' + esc(s.cartaz) + '" width="800" height="1095" alt="' + esc(cartazAlt(s)) + '">' : '';
+    // lojas da Argentina em pesos; lojas do Brasil (sem pais: 'AR') em reais
+    const ar = s.pais === 'AR', V = ar ? VALS_AR : VALS_BR, m = ar ? moneyAR : moneyBR;
+    if (s.cls === 'especial') {
+      const b = [0, 1, 2].map((k) => m(2 * soma(V, k, 6)));
+      h += '<div class="prog-note"><b>Uso especial:</b> aqui você transforma seus cupons em dinheiro, usando do menor para o maior. Com 6 cupons em 12 meses: bônus de ' + b[0] + ', ' + b[1] + ' ou ' + b[2] + '. A loja oferece qual deles você pode usar.</div>';
+    } else {
+      h += '<h4>USE SEU CUPOM AQUI EM COMPRAS A PARTIR DE</h4><div class="mins' + (ar ? ' mins--ar' : '') + '">' + V.map((v) => '<span style="background:' + v.main + ';color:' + v.fg + '"><em>' + v.label + '</em><b>' + m(v.n * c.f) + '</b></span>').join('') + '</div>' +
+        '<div class="prog-note"><b>Do menor para o maior:</b> se você usar seus cupons em ordem crescente nesta loja, economiza ' + c.prog[0] + ' da 1ª à 4ª compra e ' + c.prog[1] + ' na 5ª. A pessoa que te atende habilita o próximo cupom.</div>';
+    }
+    h += '<div class="info">';
+    h += linha('pin', lugar(s));
+    if (s.hor) h += linha('reloj', s.hor);
+    if (s.wa) h += linha('whatsapp', 'WhatsApp ' + s.wa, s.wa);
+    if (s.tel) h += '<span class="l">' + icon('tel', 20, '#1C1C1A', 1.8) + '<span>' + esc(s.tel) + '</span><button class="copy" type="button" data-copy="' + esc(s.tel) + '">Copiar</button></span>';
+    if (s.mail) h += '<span class="l">' + icon('mail', 20, '#1C1C1A', 1.8) + '<span style="overflow-wrap:anywhere">' + esc(s.mail) + '</span><button class="copy" type="button" data-copy="' + esc(s.mail) + '">Copiar</button></span>';
+    if (s.ig) h += linha('instagram', s.ig);
+    if (s.web) h += linha('web', s.web);
+    if (s.resp) h += linha('comercio', 'Contato: ' + s.resp);
+    if (s.obs) h += linha('cupon', s.obs);
+    if (s.fb) h += '<span class="l">' + icon('facebook', 20, '#1C1C1A', 1.8) + '<span>' + esc(s.fb) + '</span></span>';
+    h += '</div>';
+    if (s.q) h += '<div class="acts"><a class="btn btn--dark" href="' + mapsURL(s) + '" target="_blank" rel="noopener">Como chegar' + icon('flecha', 18, '#FFFFFF', 2) + '</a></div>';
+    return h;
+  }
+
+  function matches(s) {
+    if (state.cls !== 'all' && s.cls !== state.cls) return false;
+    if (state.rubro && s.cat !== state.rubro) return false;
+    if (state.q) {
+      const hay = norm(s.name + ' ' + s.cat + ' ' + lugar(s));
+      if (!norm(state.q).split(/\s+/).filter(Boolean).every((t) => hay.includes(t))) return false;
+    }
+    return true;
+  }
+
+  const listEl = document.getElementById('list');
+  function renderList() {
+    const res = STORES.filter(matches).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+    document.getElementById('count').textContent = res.length === STORES.length ? STORES.length + ' lojas participantes' : res.length + (res.length === 1 ? ' loja' : ' lojas') + ' de ' + STORES.length;
+    if (!res.length) {
+      listEl.innerHTML = '<li class="empty"><b style="font-size:18px">Não encontramos lojas com essa busca.</b><span style="color:var(--tx2)">Tente outro ramo ou rua.</span><button class="btn btn--dark" type="button" id="clearF">Ver todas</button></li>';
+    } else {
+      listEl.innerHTML = res.map((s) => {
+        const open = state.open === s.id;
+        const place = lugar(s);
+        return '<li class="card' + (state.sel === s.id ? ' is-sel' : '') + '" id="st-' + s.id + '">' +
+          '<button class="card-h" type="button" data-id="' + s.id + '" aria-expanded="' + open + '" aria-controls="sd-' + s.id + '">' +
+          '<span class="mono" aria-hidden="true">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="">' : esc(initials(s.name))) + '</span>' +
+          '<span class="card-t"><b>' + esc(s.name) + '</b><span class="m">' + esc(s.cat) + ' · ' + esc(place) + '</span><span class="badge badge--' + s.cls + '">' + CLS[s.cls].label + '</span></span>' +
+          '<span class="chev">' + icon('chev', 20, '#1C1C1A', 2) + '</span></button>' +
+          '<div class="card-b" id="sd-' + s.id + '"' + (open ? '' : ' hidden') + '>' + (open ? detailHTML(s) : '') + '</div></li>';
+      }).join('');
+    }
+    const vis = new Set(res.map((s) => s.id));
+    dirMap.querySelectorAll('.pin').forEach((p) => {
+      const id = +p.dataset.id;
+      p.hidden = !vis.has(id);
+      p.classList.toggle('is-sel', state.sel === id);
+    });
+  }
+
+  function select(id, from) {
+    const same = state.open === id;
+    state.sel = id;
+    state.open = same && from === 'list' ? null : id;
+    renderList();
+    const card = document.getElementById('st-' + id);
+    if (card && from === 'map') {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      card.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }
+    if (from === 'map' && card) { const btn = card.querySelector('.card-h'); if (btn) btn.focus({ preventScroll: true }); }
+  }
+  listEl.addEventListener('click', (e) => {
+    if (e.target.id === 'clearF') { resetFilters(); return; }
+    const h = e.target.closest('.card-h');
+    if (h) select(+h.dataset.id, 'list');
+  });
+  dirMap.addEventListener('click', (e) => { const p = e.target.closest('.pin'); if (p) select(+p.dataset.id, 'map'); });
+
+  const qEl = document.getElementById('q');
+  qEl.addEventListener('input', () => { state.q = qEl.value.trim(); renderList(); });
+  rubroEl.addEventListener('change', () => { state.rubro = rubroEl.value; renderList(); });
+  const clsF = document.getElementById('clsF');
+  clsF.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    state.cls = b.dataset.cls;
+    clsF.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    renderList();
+  });
+  function resetFilters() {
+    state.q = ''; state.cls = 'all'; state.rubro = '';
+    qEl.value = ''; rubroEl.value = '';
+    clsF.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.cls === 'all')));
+    renderList();
+  }
+  renderList();
+
+  document.getElementById('heroSearch').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = document.getElementById('q0').value.trim();
+    qEl.value = v; state.q = v; renderList();
+    document.getElementById('donde').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
+
+  // ------------------------------------------------------------------ collage
+  document.getElementById('collage').innerHTML = VALS_BR.map((v, i) => '<div>' + couponBR(i) + '</div>').join('');
+
+  // ------------------------------------------------------------------ copy + toast
+  const toast = document.getElementById('toast');
+  let tt;
+  function say(t) { toast.textContent = t; toast.hidden = false; clearTimeout(tt); tt = setTimeout(() => { toast.hidden = true; }, 2200); }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const txt = b.dataset.copy;
+    const ok = () => { b.textContent = 'Copiado'; say('Copiado: ' + txt); setTimeout(() => { b.textContent = 'Copiar'; }, 1800); };
+    try {
+      navigator.clipboard.writeText(txt).then(ok, () => fallbackCopy(txt, ok));
+    } catch (err) { fallbackCopy(txt, ok); }
+  });
+  function fallbackCopy(txt, ok) {
+    const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let done = false; try { done = document.execCommand('copy'); } catch (e) { done = false; }
+    ta.remove();
+    if (done) ok(); else say('Copie: ' + txt);
+  }
+
+  // ------------------------------------------------------------------ form → WhatsApp
+  const fN = document.getElementById('f-nombre'), fM = document.getElementById('f-motivo'), fT = document.getElementById('f-msg'), fS = document.getElementById('f-send'), fE = document.getElementById('f-err');
+  function waHref() {
+    const txt = 'Olá, sou ' + (fN.value.trim() || '[seu nome]') + '. ' + fM.value + ' (' + (PAIS === 'BR' ? 'Brasil' : 'Argentina') + ').' + (fT.value.trim() ? ' ' + fT.value.trim() : '');
+    fS.href = (PAIS === 'BR' ? 'https://wa.me/5519996631403' : 'https://wa.me/5491133146851') + '?text=' + encodeURIComponent(txt);
+  }
+  [fN, fM, fT].forEach((el) => el.addEventListener('input', () => { waHref(); if (fN.value.trim()) fE.hidden = true; }));
+  fM.addEventListener('change', waHref);
+  // na Argentina a folha só se pega nas lojas: pedir em casa é só no Brasil
+  function renderMotivos() {
+    const antes = fM.value, ops = (PAIS === 'BR' ? ['Quero pedir a folha em casa'] : []).concat(['Quero incluir minha loja', 'Tenho uma dúvida']);
+    fM.innerHTML = ops.map((o) => '<option>' + o + '</option>').join('');
+    if (ops.includes(antes)) fM.value = antes;
+    waHref();
+  }
+  fS.addEventListener('click', (e) => { if (!fN.value.trim()) { e.preventDefault(); fE.hidden = false; fN.focus(); } });
+  document.getElementById('form').addEventListener('submit', (e) => e.preventDefault());
+
+  // ------------------------------------------------------------------ país
+  function setPais(p) {
+    const topo = () => [...document.querySelectorAll('main > section')].filter((x) => x.offsetHeight);
+    const ref = topo().find((x) => x.getBoundingClientRect().bottom > 150), y = ref ? ref.getBoundingClientRect().top : 0;
+    PAIS = p; VALS = p === 'BR' ? VALS_BR : VALS_AR; money = p === 'BR' ? moneyBR : moneyAR;
+    document.documentElement.dataset.pais = p;
+    document.querySelectorAll('[data-ir]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ir === p)));
+    document.getElementById('heroCoupon').innerHTML = couponSVG(5);
+    renderBars(); renderVals(); renderCalc(); renderStarts(); renderRoute(); renderAnual(); renderMotivos();
+    // quem troca de país no meio da página continua na mesma seção
+    if (ref && ref.id !== 'inicio') { const alvo = ref.offsetHeight ? ref : topo().find((x) => x.classList.contains('fase')); window.scrollBy({ top: alvo.getBoundingClientRect().top - y, behavior: 'instant' }); }
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('[data-ir]'); if (b && b.dataset.ir !== PAIS) setPais(b.dataset.ir); });
+  setPais(location.hash === '#brasil' ? 'BR' : 'AR');
+
+  // ------------------------------------------------------------------ header + mobile menu
+  const hdr = document.getElementById('hdr');
+  const onScroll = () => hdr.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const mnav = document.getElementById('mnav'), menuBtn = document.getElementById('menuBtn');
+  const openMenu = (o) => { mnav.hidden = !o; menuBtn.setAttribute('aria-expanded', String(o)); document.body.style.overflow = o ? 'hidden' : ''; if (o) document.getElementById('menuClose').focus(); else menuBtn.focus(); };
+  menuBtn.addEventListener('click', () => openMenu(true));
+  document.getElementById('menuClose').addEventListener('click', () => openMenu(false));
+  mnav.querySelectorAll('[data-close]').forEach((a) => a.addEventListener('click', () => openMenu(false)));
+  mnav.addEventListener('keydown', (e) => { if (e.key === 'Escape') openMenu(false); });
+}
+fetch('dados/lojas.json', { cache: 'no-cache' })
+  .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then((d) => iniciar(Array.isArray(d.lojas) ? d.lojas : []))
+  .catch((e) => { console.error('Não foi possível carregar dados/lojas.json', e); iniciar([]); });
+</script>
+
+</body></html>
